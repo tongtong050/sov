@@ -3,592 +3,3092 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Short Video Ops 是运行在 Obsidian 中的短视频创作与复盘插件。包含一年答疑教学内容，带你学习制作同款智能体。">
-  <meta name="theme-color" content="#ebe5e3">
-  <title>Short Video Ops｜短视频创作与复盘工作台</title>
+  <meta name="description" content="Short Video Ops 是长在本地 Obsidian 里的 AI 短视频创作与数据复盘工作台。热点过筛、对标拆解、遮号 7 维盲评、预测对账与 07-Wiki 双链沉淀。单插件标价 ¥299，现加入 ¥329《0 基础 AI 智能体系统实战课》即可免费获赠。">
+  <meta name="theme-color" content="#F3F6F4">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23225A46'/%3E%3Cpath d='M12 9.5l10 6.5-10 6.5z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <title>Short Video Ops｜本地 Obsidian AI 短视频工作台 · ¥329 系统实战课赠品</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ebe5e3;
-      --surface: #e1dad7;
-      --paper: #f7f3f1;
-      --ink: #2b2622;
-      --muted: #625956;
-      --green: #0f7d45;
-      --green-dark: #0a6036;
-      --dark: #272320;
-      --gap: 8px;
-      --ease: cubic-bezier(.22, 1, .36, 1);
+      --canvas: #F3F6F4;
+      --surface: #FFFFFF;
+      --surface-soft: #EBF2EE;
+      --surface-muted: #F7F9F8;
+      --ink: #16211D;
+      --muted: #53635D;
+      --pine: #225A46;
+      --pine-hover: #184435;
+      --pine-bright: #2E6A54;
+      --amber: #C46F23;
+      --amber-soft: #FDF3E7;
+      --amber-border: #EDD2B4;
+      --danger: #C53B3B;
+      --danger-soft: #FDF0F0;
+      --danger-border: #F2C4C4;
+      --info: #2563EB;
+      --info-soft: #EEF4FF;
+      --night: #121816;
+      --night-card: #1A231F;
+      --night-line: #2B3933;
+      --night-ink: #EDF3F0;
+      --night-muted: #B8C7C1;
+      --hairline: #DCE4DF;
+      --hairline-strong: #C5D2CA;
+      --radius-lg: 16px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-btn: 8px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 10px 30px rgba(22, 33, 29, 0.06);
+      --shadow-window: 0 18px 46px rgba(22, 33, 29, 0.10);
+      --font-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1320px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "DM Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { font: inherit; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { line-height: 1.04; letter-spacing: -.045em; }
-    h2 { font-size: clamp(32px, 4.6vw, 68px); }
-    h3 { font-size: clamp(22px, 2.2vw, 32px); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
     p { text-wrap: pretty; }
-    .skip { position: absolute; left: 12px; top: -100px; z-index: 10; padding: 12px 18px; background: var(--green); color: white; }
-    .skip:focus { top: 12px; }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
-    .tile:focus-visible, .join:focus-visible { outline-offset: -5px; }
-    .page { padding: var(--gap); max-width: 1920px; margin: auto; }
-    .tile { background: var(--surface); border-radius: 3px; min-width: 0; }
-    .nav { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(430px, 1.45fr) auto; gap: var(--gap); min-height: 62px; margin-bottom: var(--gap); }
-    .brand { display: flex; align-items: center; padding: 10px 22px; background: var(--paper); text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
-    .nav-links { display: flex; justify-content: flex-end; align-items: center; gap: clamp(20px, 2.4vw, 46px); padding: 8px 28px; background: var(--paper); }
-    .nav-links a, .text-link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color .18s ease; }
-    .nav-links a:hover, .text-link:hover { text-decoration-color: currentColor; }
-    .join { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border: 0; border-radius: 3px; background: var(--green); color: white; text-decoration: none; font-weight: 700; white-space: nowrap; transition: background-color .18s ease, transform .14s var(--ease); }
-    .join:hover { background: var(--green-dark); }
-    .join:active { transform: scale(.97); }
-    .nav .join { min-height: 62px; }
-    .hero { display: grid; grid-template-columns: 1.18fr 1fr .86fr .72fr; grid-template-rows: minmax(360px, 54vh) minmax(170px, 20vh); gap: var(--gap); }
-    .hero-name { grid-column: 1 / 3; padding: clamp(20px, 2vw, 34px); background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .hero-name h1 { font-size: clamp(66px, 10.4vw, 176px); line-height: .84; letter-spacing: -.075em; font-weight: 700; }
-    .hero-name h1 span { display: block; }
-    .hero-name p { font-size: clamp(19px, 2vw, 29px); font-weight: 600; line-height: 1.25; max-width: 21ch; }
-    .hero-statement { grid-column: 3; padding: clamp(22px, 2.1vw, 36px); background: var(--dark); color: white; display: flex; flex-direction: column; justify-content: space-between; }
-    .hero-statement p:first-child { font-size: clamp(23px, 2.5vw, 37px); line-height: 1.17; font-weight: 600; letter-spacing: -.035em; }
-    .hero-statement p:last-child { font-size: 16px; color: #ded6d1; max-width: 23ch; }
-    .hero-price { grid-column: 4; padding: clamp(22px, 2vw, 34px); background: var(--green); color: white; display: flex; flex-direction: column; justify-content: space-between; }
-    .hero-price strong { display: block; font-size: clamp(62px, 5.5vw, 96px); line-height: 1; letter-spacing: -.075em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .hero-price .price-copy { font-size: 19px; font-weight: 600; margin-top: 10px; }
-    .hero-price .join { background: white; color: var(--green-dark); width: 100%; }
-    .hero-price .join:hover { background: #e5f3ea; }
-    .hero-price small { font-size: 16px; }
-    .hero-flow { grid-column: 1 / 3; padding: 24px 30px; display: flex; flex-direction: column; justify-content: space-between; background: #d5cdc9; }
-    .hero-flow h2 { font-size: clamp(24px, 2.2vw, 34px); }
-    .flow-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .flow-list span { padding: 11px 15px; background: var(--paper); font-size: 16px; font-weight: 600; }
-    .hero-proof { grid-column: 3 / 5; padding: 22px 28px; background: var(--paper); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
-    .hero-proof p { font-size: clamp(18px, 1.8vw, 26px); font-weight: 600; line-height: 1.3; max-width: 18ch; }
-    .mini-ui { background: #faf8f7; padding: 12px; color: #34302d; font-size: 13px; line-height: 1.4; }
-    .mini-ui .ui-head { padding: 8px 10px; background: #e6e2df; font-weight: 700; }
-    .mini-ui .ui-row { padding: 8px 10px; margin-top: 5px; background: white; }
-    .mini-ui .ui-row.active { background: #dbeadf; color: #0b6033; font-weight: 700; }
-    .photo-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
-    .photo-strip figure { position: relative; height: clamp(175px, 21vw, 300px); overflow: hidden; margin: 0; background: var(--surface); }
-    .photo-strip img { position: absolute; top: 50%; left: 0; width: 300%; max-width: none; height: auto; transform: translateY(-50%); }
-    .photo-strip figure:nth-child(2) img { left: -100%; }
-    .photo-strip figure:nth-child(3) img { left: -200%; }
-    .motion-board { background: var(--dark); color: white; padding: clamp(18px, 2.4vw, 36px); overflow: hidden; }
-    .motion-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .motion-nav button { min-height: 44px; border: 1px solid #69615b; background: #39342f; color: #e8e0db; padding: 8px 15px; border-radius: 2px; cursor: pointer; }
-    .motion-nav button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
-    .motion-stage { position: relative; min-height: 430px; background: #ede9e3; color: var(--ink); overflow: hidden; }
-    .motion-scene { position: absolute; inset: 0; padding: clamp(20px, 3vw, 48px); display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); gap: 28px; align-items: center; }
-    .motion-scene[hidden] { display: none; }
-    .motion-copy { position: relative; z-index: 3; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; }
-    .motion-copy small { color: var(--green-dark); font-weight: 700; letter-spacing: .12em; }
-    .motion-copy h3 { font-size: clamp(30px, 3.5vw, 58px); max-width: 12ch; }
-    .motion-copy p { max-width: 38ch; color: var(--muted); font-size: clamp(15px, 1.4vw, 20px); }
-    .motion-next { min-height: 48px; border: 0; background: var(--green); color: white; padding: 10px 20px; font-weight: 700; cursor: pointer; }
-    .motion-art { position: relative; height: 330px; min-width: 0; perspective: 1100px; }
-    .motion-card { position: absolute; padding: 22px; background: white; color: var(--ink); border-top: 5px solid var(--green); box-shadow: 12px 16px 0 #c6c8bd; font-weight: 700; line-height: 1.3; }
-    .motion-card small { display: block; color: var(--green-dark); font-size: 12px; margin-bottom: 14px; letter-spacing: .1em; }
-    .hot-card { width: 54%; height: 170px; top: 65px; left: 21%; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-    .hot-card:nth-child(1) { --x: -34%; --y: -23px; --r: -9deg; }
-    .hot-card:nth-child(2) { --x: 8%; --y: 10px; --r: 3deg; border-color: #8064da; }
-    .hot-card:nth-child(3) { --x: 43%; --y: 37px; --r: 10deg; }
-    .motion-badge { position: absolute; right: 7%; bottom: 9px; z-index: 2; padding: 12px 18px; background: var(--green); color: white; font-size: 24px; font-weight: 700; }
-    .extract-link { position: absolute; top: 0; left: 1%; right: 1%; padding: 13px 17px; background: #d8dfd4; border-left: 5px solid var(--green); font-size: 14px; font-weight: 700; }
-    .extract-card { width: 43%; height: 126px; top: 77px; left: 29%; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-    .extract-card:nth-of-type(2) { --x: -59%; --y: 0px; --r: -4deg; }
-    .extract-card:nth-of-type(3) { --x: 59%; --y: 0px; --r: 4deg; }
-    .extract-card:nth-of-type(4) { --x: -59%; --y: 145px; --r: 3deg; }
-    .extract-card:nth-of-type(5) { --x: 59%; --y: 145px; --r: -3deg; border-color: #8064da; }
-    .pain-window { position: absolute; inset: 0 0 0 4%; overflow: hidden; transform: rotateY(-9deg); }
-    .pain-stream { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; transform: translateY(0); }
-    .pain-column { display: grid; gap: 9px; }
-    .pain-column:nth-child(2) { transform: translateY(-65px); }
-    .pain-column:nth-child(3) { transform: translateY(-130px); }
-    .pain-slip { padding: 14px; min-height: 92px; background: white; border-top: 4px solid var(--green); font-weight: 700; font-size: 14px; }
-    .pain-picked { position: absolute; z-index: 2; left: 12%; right: 8%; bottom: 13px; padding: 17px 20px; background: var(--green); color: white; font-size: clamp(16px, 1.6vw, 23px); font-weight: 700; box-shadow: 10px 11px 0 #b4bdb0; }
-    .knowledge-card { width: 42%; height: 220px; left: 29%; top: 50px; transform: translateX(var(--x)) rotate(var(--r)); }
-    .knowledge-card:nth-child(1) { --x: -52%; --r: -13deg; }
-    .knowledge-card:nth-child(2) { --x: -18%; --r: -5deg; }
-    .knowledge-card:nth-child(3) { --x: 18%; --r: 5deg; border-color: #8064da; }
-    .knowledge-card:nth-child(4) { --x: 52%; --r: 13deg; }
-    .knowledge-output { position: absolute; right: 0; bottom: 0; z-index: 2; padding: 12px 16px; background: #8064da; color: white; font-weight: 700; }
-    .flip-wrap { position: absolute; width: min(82%, 490px); height: 250px; top: 36px; left: 9%; transform-style: preserve-3d; transform: rotateY(180deg); }
-    .flip-face { position: absolute; inset: 0; padding: 25px; background: white; border-top: 6px solid #8064da; box-shadow: 13px 16px 0 #c6c8bd; backface-visibility: hidden; }
-    .flip-face.back { background: var(--green); color: white; border-color: #8064da; transform: rotateY(180deg); }
-    .flip-face small { display: block; margin-bottom: 25px; font-size: 13px; letter-spacing: .1em; }
-    .flip-face strong { display: block; font-size: clamp(20px, 2vw, 29px); line-height: 1.25; }
-    .script-page { position: absolute; inset: 0; background: white; box-shadow: 14px 17px 0 #c6c8bd; transform: rotateY(-5deg); }
-    .script-bar { padding: 13px 18px; background: #d8dfd4; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
-    .script-lines { padding: 20px; font-size: clamp(15px, 1.45vw, 21px); line-height: 1.5; font-weight: 600; }
-    .script-lines p { min-height: 48px; border-bottom: 1px solid #e3e5df; }
-    .script-history { position: absolute; right: -10px; bottom: -12px; padding: 9px 13px; background: #8064da; color: white; font-size: 13px; font-weight: 700; }
-    @media (prefers-reduced-motion: no-preference) {
-      .motion-scene.is-active { animation: scene-iris .45s var(--ease) both; }
-      .motion-scene.is-active[data-scene="extract"], .motion-scene.is-active[data-scene="script"] { animation-name: scene-push; }
-      .motion-scene.is-active[data-scene="hot"] .hot-card { animation: flock .65s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
-      .motion-scene.is-active[data-scene="extract"] .extract-card { animation: deal .6s var(--ease) both; animation-delay: calc(var(--i) * 110ms); }
-      .motion-scene.is-active[data-scene="pain"] .pain-stream { animation: pain-scroll 2.6s ease-out both; }
-      .motion-scene.is-active[data-scene="pain"] .pain-picked { animation: pain-focus .55s var(--ease) 1.25s both; }
-      .motion-scene.is-active[data-scene="knowledge"] .knowledge-card { animation: fan .65s var(--ease) both; animation-delay: calc(var(--i) * 80ms); }
-      .motion-scene.is-active[data-scene="topic"] .flip-wrap { animation: flip-reveal .8s var(--ease) .3s both; }
-      .motion-scene.is-active[data-scene="script"] .script-page { animation: document-in .5s var(--ease) both; }
-      @keyframes scene-iris { from { clip-path: circle(0 at 75% 50%); } to { clip-path: circle(125% at 75% 50%); } }
-      @keyframes scene-push { from { transform: translateY(100%); } to { transform: translateY(0); } }
-      @keyframes flock { from { opacity: 0; transform: translate(0, 130px) rotateY(75deg) rotate(18deg) scale(.75); } to { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
-      @keyframes deal { from { opacity: 0; transform: translate(0, 50px) rotate(0) scale(.7); } to { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
-      @keyframes pain-scroll { from { transform: translateY(-235px); } to { transform: translateY(0); } }
-      @keyframes pain-focus { from { opacity: 0; transform: scale(.7) translateY(60px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-      @keyframes fan { from { opacity: 0; transform: translateX(0) translateY(190px) rotate(0); } to { opacity: 1; transform: translateX(var(--x)) rotate(var(--r)); } }
-      @keyframes flip-reveal { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
-      @keyframes document-in { from { opacity: 0; transform: translateX(100px) rotateY(-15deg); } to { opacity: 1; transform: rotateY(-5deg); } }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .nw { white-space: nowrap; }
+    .mob-only-br { display: none; }
+    s {
+      text-decoration-line: line-through;
+      text-decoration-thickness: 1.6px;
+      text-decoration-color: currentColor;
     }
-    .section { margin-top: clamp(96px, 9vw, 160px); }
-    .section-heading { padding: 0 16px 30px; display: flex; justify-content: space-between; align-items: end; gap: 36px; }
-    .section-heading p { max-width: 33ch; font-size: 18px; }
-    .module-board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
-    .module-index { grid-column: span 4; padding: 24px; background: var(--dark); color: white; }
-    .module-index h3 { margin-bottom: 20px; }
-    .module-buttons { display: grid; gap: 6px; }
-    .module-buttons button { min-height: 49px; width: 100%; border: 0; border-radius: 2px; text-align: left; padding: 10px 16px; background: #3a3531; color: white; cursor: pointer; transition: background-color .18s ease, transform .14s var(--ease); }
-    .module-buttons button:hover { background: #48413d; }
-    .module-buttons button:active { transform: scale(.98); }
-    .module-buttons button[aria-pressed="true"] { background: var(--green); }
-    .module-detail { grid-column: span 8; padding: clamp(26px, 3vw, 48px); background: var(--paper); display: flex; flex-direction: column; gap: 20px; min-height: 445px; }
-    .module-detail h3 { font-size: clamp(36px, 4vw, 62px); }
-    .module-detail .module-description { max-width: 39ch; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; }
-    .module-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
-    .module-points li { min-height: 104px; padding: 16px; background: var(--surface); font-size: 16px; line-height: 1.4; }
-    .module-detail .detail-foot { margin-top: auto; font-size: 16px; color: var(--muted); }
-    .module-note { grid-column: span 12; padding: 25px 28px; min-height: 126px; background: #d2cbc6; display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: end; }
-    .module-note p:first-child { font-size: clamp(24px, 2.4vw, 37px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; max-width: 25ch; }
-    .module-note p:last-child { font-size: 16px; max-width: 40ch; }
-    .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-    .path article { min-height: 230px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .path article:nth-child(1) { background: #d5cbc6; }
-    .path article:nth-child(2) { background: #e7dfdb; }
-    .path article:nth-child(3) { background: #d5e3d8; }
-    .path article:nth-child(4) { background: #c8d8cd; }
-    .path h3 { max-width: 8ch; }
-    .path p { max-width: 25ch; font-size: 16px; }
-    .offer { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--gap); }
-    .offer-main { padding: clamp(28px, 4vw, 64px); min-height: 510px; background: var(--green); color: white; display: flex; flex-direction: column; justify-content: space-between; }
-    .offer-main h2 { max-width: 11ch; }
-    .offer-main .offer-price { font-size: clamp(88px, 12vw, 190px); letter-spacing: -.08em; font-weight: 700; line-height: .8; font-variant-numeric: tabular-nums; }
-    .offer-main p { font-size: 19px; }
-    .offer-main .join { align-self: flex-start; background: white; color: var(--green-dark); min-width: 200px; }
-    .offer-main .join:hover { background: #e5f3ea; }
-    .offer-includes { padding: clamp(28px, 3vw, 48px); background: var(--paper); }
-    .offer-includes h3 { margin-bottom: 30px; }
-    .include-list { display: grid; gap: 8px; }
-    .include-list div { padding: 18px 20px; background: var(--surface); }
-    .include-list strong { display: block; font-size: 20px; line-height: 1.2; margin-bottom: 5px; }
-    .include-list p { font-size: 16px; }
-    .offer-note { margin-top: 22px; font-size: 15px; color: var(--muted); }
-    .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--gap); }
-    .faq-title { padding: 30px; background: var(--dark); color: white; }
-    .faq-list { display: grid; gap: var(--gap); }
-    .faq details { padding: 0 24px; background: var(--paper); }
-    .faq summary { min-height: 75px; display: flex; align-items: center; cursor: pointer; font-size: 21px; font-weight: 600; list-style: none; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; margin-left: auto; font-size: 30px; font-weight: 400; }
-    .faq details[open] summary::after { content: "−"; }
-    .faq details p { padding: 0 28px 24px 0; font-size: 17px; max-width: 60ch; }
-    .contact { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); scroll-margin-top: 16px; }
-    .contact-copy { padding: clamp(28px, 4vw, 62px); background: var(--dark); color: white; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; min-height: 370px; }
-    .contact-copy h2 { max-width: 10ch; }
-    .contact-copy p { max-width: 38ch; font-size: 19px; }
-    .contact-copy .contact-instruction { font-size: clamp(24px, 2.5vw, 37px); font-weight: 600; line-height: 1.3; }
-    .contact-copy .contact-instruction strong { font-weight: 700; }
-    .contact-copy .contact-meta { font-size: 16px; color: #ded6d1; }
-    .qr-tile { padding: 32px; min-height: 370px; background: var(--green); color: white; display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 300px); gap: 24px; align-items: center; }
-    .qr-tile h3 { margin-bottom: 16px; }
-    .qr-tile p { font-size: 17px; max-width: 22ch; }
-    .qr-tile img { width: 100%; height: auto; aspect-ratio: auto; }
-    .qr-tile .qr-frame { display: block; width: min(100%, 300px); justify-self: end; padding: 12px; background: white; }
-    .footer { margin-top: var(--gap); padding: 25px 30px 20px; min-height: 190px; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .footer p { font-size: 15px; }
-    .footer strong { display: block; font-size: clamp(56px, 13vw, 220px); letter-spacing: -.08em; line-height: .8; white-space: nowrap; }
-    @media (prefers-reduced-motion: no-preference) {
-      .will-reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .8s var(--ease); }
-      .will-reveal.is-in { opacity: 1; transform: none; }
-      .hero-proof .mini-ui { animation: open-ui .85s var(--ease) .45s both; }
-      @keyframes open-ui { from { clip-path: circle(0 at 50% 51%); } to { clip-path: circle(85% at 50% 51%); } }
+    .mono { font-family: var(--font-mono); }
+    code.mono {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: var(--pine);
+      font-size: 0.88em;
+      white-space: nowrap;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-name, .hero-statement, .hero-price, .hero-flow, .hero-proof { animation: rise .8s var(--ease) both; }
-      .hero-statement { animation-delay: .1s; }
-      .hero-price { animation-delay: .2s; }
-      .hero-flow { animation-delay: .28s; }
-      .hero-proof { animation-delay: .36s; }
-      @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-      .module-detail h3 { transition: opacity .2s ease, transform .2s var(--ease); }
-      .module-detail.change h3 { animation: swap .35s var(--ease); }
-      .module-detail.change .module-points li { animation: point-deal .45s var(--ease) both; }
-      .module-detail.change .module-points li:nth-child(2) { animation-delay: .08s; }
-      .module-detail.change .module-points li:nth-child(3) { animation-delay: .16s; }
-      .path article.is-in { transition-delay: calc((var(--step) - 1) * 90ms); }
-      @keyframes swap { from { opacity: .3; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-      @keyframes point-deal { from { opacity: 0; transform: translateX(28px) rotateY(-15deg); } to { opacity: 1; transform: none; } }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: var(--radius-btn);
+      background: var(--pine);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
     }
-    @media (max-width: 1050px) {
-      .nav { grid-template-columns: 1fr auto; }
+    .skip-link:focus { top: 16px; }
+
+    :focus-visible {
+      outline: 3px solid var(--pine);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--pine-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--pine-bright);
+      color: var(--pine);
+    }
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--pine);
+    }
+    .btn-light:hover { background: var(--surface-soft); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .badge-pine { background: var(--surface-soft); color: var(--pine); border: 1px solid #C8DDD2; }
+    .badge-amber { background: var(--amber-soft); color: #965215; border: 1px solid var(--amber-border); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-info { background: var(--info-soft); color: #1D4ED8; border: 1px solid #C7DAFD; }
+    .badge-dark { background: #22302B; color: #D8E6DF; border: 1px solid #354740; }
+
+    /* Topbar */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(243, 246, 244, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .brand-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid #C8DDD2;
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-links a:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .topbar-cta {
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Section spacing */
+    .band {
+      padding: 84px 0;
+      scroll-margin-top: 76px;
+    }
+    .band-tight { padding: 48px 0 84px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .section-head-copy { max-width: 680px; min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pine);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--pine);
+    }
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .section-desc {
+      margin-top: 12px;
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .section-side-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 340px;
+      text-align: right;
+    }
+
+    /* Hero */
+    .hero-band {
+      padding: 44px 0 56px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-copy { min-width: 0; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pine);
+      margin-bottom: 20px;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22A06B;
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-size: clamp(32px, 4.1vw, 52px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .hero-title .accent-pine { color: var(--pine); }
+    .hero-lead {
+      margin-top: 18px;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .hero-lead strong { color: var(--ink); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-actions .btn-primary {
+      min-height: 52px;
+      padding: 12px 22px;
+      font-size: 15.5px;
+    }
+    .price-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #E7F3EC;
+    }
+    .price-pill s { opacity: 0.85; }
+    .hero-actions .btn-secondary { min-height: 52px; }
+    .hero-metrics {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline-strong);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-metric strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .hero-metric span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Hero Device Frame */
+    .hero-device {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-window);
+      overflow: hidden;
+    }
+    .device-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #FAFBFB;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chrome-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chrome-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D0D8D3;
+    }
+    .chrome-dots span:first-child { background: #E48C82; }
+    .chrome-dots span:nth-child(2) { background: #E9C176; }
+    .chrome-dots span:nth-child(3) { background: #81C29B; }
+    .chrome-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chrome-title-short { display: none; }
+    .chrome-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .chrome-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #2563EB;
+      font-weight: 600;
+    }
+    .chrome-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3B82F6;
+    }
+    .zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .zoom-btn:hover { background: var(--surface-soft); color: var(--pine); border-color: var(--pine-bright); }
+    .device-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #F7F9F8;
+      border-bottom: 1px solid var(--hairline);
+      overflow-x: auto;
+    }
+    .device-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .device-tab:hover { border-color: var(--hairline-strong); color: var(--ink); }
+    .device-tab[aria-selected="true"] {
+      background: var(--surface-soft);
+      border-color: #B4D0C2;
+      color: var(--pine);
+      font-weight: 700;
+    }
+    .device-viewport {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #EEF2F0;
+      text-align: left;
+      overflow: hidden;
+    }
+    .device-viewport img {
+      width: 100%;
+      aspect-ratio: 1454 / 934;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s var(--ease);
+    }
+    .device-viewport:hover img { transform: scale(1.012); }
+    .device-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .device-caption strong { color: var(--ink); }
+    .device-caption .cap-hint {
+      font-size: 12px;
+      color: var(--pine);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Contrast Strip */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contrast-card {
+      padding: 24px 26px;
+      border-radius: var(--radius-lg);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contrast-bad {
+      background: var(--night);
+      color: var(--night-ink);
+      border: 1px solid var(--night-line);
+    }
+    .contrast-good {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid #BFD5CA;
+      border-left: 5px solid var(--pine);
+      box-shadow: var(--shadow-soft);
+    }
+    .contrast-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .contrast-label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .contrast-bad .contrast-label { color: #F1F5F3; }
+    .contrast-good .contrast-label { color: var(--pine); }
+    .contrast-figure {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contrast-figure strong {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.4vw, 56px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .contrast-bad .contrast-figure strong { color: #F0A35C; }
+    .contrast-good .contrast-figure strong { color: var(--pine); }
+    .contrast-figure span {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .contrast-bad .contrast-figure span { color: var(--night-muted); }
+    .contrast-good .contrast-figure span { color: var(--muted); }
+    .contrast-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-chip {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .contrast-bad .stat-chip {
+      background: #1D2622;
+      border: 1px solid #303F39;
+      color: #D7E1DC;
+    }
+    .contrast-good .stat-chip {
+      background: var(--surface-soft);
+      border: 1px solid #C8DDD2;
+      color: var(--pine);
+    }
+    .contrast-foot {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .contrast-bad .contrast-foot { color: var(--night-muted); }
+    .contrast-good .contrast-foot { color: var(--muted); }
+
+    /* 5-step interactive workbench stage */
+    .workflow-stage {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .workflow-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      padding: 12px;
+      background: #F6F8F7;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .wf-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      text-align: left;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .wf-tab:hover { border-color: var(--pine-bright); }
+    .wf-tab[aria-selected="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+    .wf-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: var(--pine);
+      flex-shrink: 0;
+    }
+    .wf-tab[aria-selected="true"] .wf-num {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .wf-label {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .wf-label small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .wf-tab[aria-selected="true"] .wf-label small { color: #D8ECE2; }
+
+    .wf-body {
+      padding: 28px;
+      background: var(--surface);
+    }
+    .wf-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .wf-panel[hidden] { display: none; }
+    .wf-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+    .wf-copy h3 {
+      margin-top: 12px;
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 700;
+    }
+    .wf-copy p {
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .wf-points {
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .wf-points li {
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-muted);
+      border-left: 3px solid var(--pine);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .wf-foot {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Simulated UI Canvas inside 5-step workbench */
+    .ui-sim {
+      min-width: 0;
+      background: #F6F8F7;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ui-sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .ui-sim-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ui-sim-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Step 1 focus toggles */
+    .focus-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .focus-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .focus-btn[aria-pressed="true"] {
+      background: var(--surface-soft);
+      border-color: var(--pine-bright);
+      color: var(--pine);
+    }
+    .hot-result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+    }
+    .hot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hot-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--pine);
+      transition: opacity 0.2s ease;
+    }
+    .hot-item.is-filtered {
+      border-left-color: #CBD5D0;
+      opacity: 0.45;
+      background: #FAFBFB;
+    }
+    .hot-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hot-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .hot-item p {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Step 2 benchmark card */
+    .bench-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--pine);
+    }
+    .bench-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .bench-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .bench-kpi {
+      padding: 10px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+    }
+    .bench-kpi strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .bench-kpi span { font-size: 12px; color: var(--muted); }
+    .extract-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .extract-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .extract-box strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--pine);
+      margin-bottom: 4px;
+    }
+    .extract-box p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .no-copy-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    /* Step 3 blind review */
+    .mask-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mask-chip {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--night);
+      color: #D9E5DF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .round-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .round-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .round-btn[aria-pressed="true"][data-round="1"] {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .round-btn[aria-pressed="true"][data-round="2"] {
+      background: var(--surface-soft);
+      border-color: var(--pine-bright);
+      color: var(--pine);
+    }
+    .blind-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--pine);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .blind-card.is-fail { border-left-color: var(--danger); }
+    .blind-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .blind-head strong { font-size: 14.5px; color: var(--ink); }
+    .rubric-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .rubric-score {
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    .rubric-score.is-low {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .rubric-score.is-hi {
+      background: var(--surface-soft);
+      border-color: #B9D4C6;
+      color: var(--pine);
+      font-weight: 700;
+    }
+    .blind-note {
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-muted);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .stepper-7 {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--hairline-strong);
+    }
+    .step-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D5DFDA;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #BAC7C0;
+    }
+    .step-node.done { color: var(--pine); font-weight: 600; }
+    .step-node.done .step-dot {
+      background: var(--pine-bright);
+      box-shadow: 0 0 0 1px var(--pine-bright);
+    }
+    .step-node.fail .step-dot {
+      background: var(--danger);
+      box-shadow: 0 0 0 1px var(--danger);
+    }
+
+    /* Step 4 calibrate */
+    .reconcile-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--pine);
+    }
+    .reconcile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .curve-box {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .curve-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .evolve-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      font-size: 13.5px;
+      color: #824410;
+    }
+
+    /* Step 5 wiki */
+    .funnel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .wiki-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .wiki-card {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--pine-bright);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wiki-card.is-linked {
+      border-color: #9BC4B0;
+      box-shadow: 0 6px 18px rgba(34, 90, 70, 0.12);
+      transform: translateY(-2px);
+    }
+    .wiki-card strong { font-size: 14.5px; color: var(--ink); }
+    .wiki-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .wiki-meta {
+      margin-top: auto;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--info);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Modules Showcase (Real Screenshots) */
+    .module-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .mod-tab {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .mod-tab:hover { background: var(--surface-soft); border-color: var(--pine-bright); }
+    .mod-tab[aria-selected="true"] {
+      background: var(--surface-soft);
+      border-color: var(--pine-bright);
+      color: var(--pine);
+      box-shadow: inset 0 -2px 0 var(--pine);
+    }
+    .module-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.72fr);
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      align-items: start;
+    }
+    .module-media { min-width: 0; }
+    .subview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .subview-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .subview-btn {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-muted);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .subview-btn[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+    .shot-frame {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      background: #EEF2F0;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Structural mockup view for the 2 un-screenshotted tabs */
+    .arch-view {
+      padding: 22px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--hairline-strong);
+      background: var(--surface-muted);
+      display: grid;
+      gap: 14px;
+    }
+    .arch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .arch-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--pine);
+    }
+    .arch-card h4 { font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+    .arch-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    .module-info {
+      min-width: 0;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .module-info h3 { font-size: 28px; color: var(--ink); }
+    .module-info .mod-lead { font-size: 15.5px; color: var(--muted); line-height: 1.65; }
+    .mod-bullets {
+      display: grid;
+      gap: 8px;
+    }
+    .mod-bullets li {
+      padding: 11px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-muted);
+      border-left: 3px solid var(--pine-bright);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .mod-source {
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .local-promise {
+      margin-top: 16px;
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      background: var(--night);
+      color: var(--night-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .local-promise strong { font-size: 16px; color: #FFFFFF; }
+    .local-promise p { font-size: 14px; color: var(--night-muted); max-width: 68ch; }
+
+    /* Course Section */
+    .course-shell {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .course-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: #F6F8F7;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .course-tab {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .course-tab[aria-selected="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+    .course-panel { padding: 24px; }
+    .course-panel[hidden] { display: none; }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .lesson-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .lesson-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--pine);
+    }
+    .lesson-card .lesson-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--pine);
+      font-weight: 600;
+    }
+    .lesson-card h3 { font-size: 17px; line-height: 1.3; }
+    .lesson-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .lesson-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .fit-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      min-width: 0;
+    }
+    .fit-card.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .fit-card h3 { font-size: 20px; margin-bottom: 14px; }
+    .fit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .fit-list li {
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .fit-list strong { display: block; color: var(--pine); margin-bottom: 3px; }
+    .fit-card.warn p { font-size: 14.5px; color: #7C4414; line-height: 1.7; }
+
+    /* Offer & Pricing */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      background: var(--pine);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-soft);
+      min-width: 0;
+    }
+    .price-card .badge {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .price-card h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      color: #FFFFFF;
+      margin-top: 12px;
+    }
+    .price-block {
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .price-origin {
+      font-size: 15px;
+      color: #D5E9DF;
+      margin-bottom: 6px;
+    }
+    .price-origin s {
+      color: #FFFFFF;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(255, 255, 255, 0.9);
+      padding: 0 2px;
+    }
+    .price-now {
+      font-family: var(--font-display);
+      font-size: clamp(58px, 6.4vw, 88px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+    .price-anchor {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #EBF5EF;
+    }
+    .price-card .btn-light {
+      min-height: 52px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .benefits-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .benefits-card h3 { font-size: 24px; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .benefit-item {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--pine-bright);
+    }
+    .benefit-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .benefit-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .offer-disclaimer {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      background: #F6F8F7;
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .faq-aside {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+    }
+    .faq-aside p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-list details {
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      padding: 0 22px;
+    }
+    .faq-list details[open] {
+      border-color: var(--pine-bright);
+      box-shadow: var(--shadow-soft);
+    }
+    .faq-list summary {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--pine);
+      flex-shrink: 0;
+    }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p {
+      padding: 0 0 20px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Contact / QR */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+    }
+    .contact-copy {
+      padding: 38px;
+      border-radius: var(--radius-lg);
+      background: var(--night);
+      color: var(--night-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+    .contact-copy h2 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      color: #FFFFFF;
+    }
+    .contact-copy .contact-lead {
+      margin-top: 12px;
+      font-size: 16px;
+      color: var(--night-muted);
+      max-width: 46ch;
+    }
+    .wx-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--night-card);
+      border: 1px solid var(--night-line);
+    }
+    .wx-label {
+      font-size: 13px;
+      color: var(--night-muted);
+    }
+    .wx-id {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+    }
+    .copy-btn {
+      margin-left: auto;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      border: 1px solid #3C584C;
+      background: var(--pine);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .copy-btn:hover { background: var(--pine-bright); }
+    .contact-command {
+      font-size: clamp(19px, 2.2vw, 26px);
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+    .contact-command strong { color: #8DE0BA; }
+    .contact-meta {
+      font-size: 14px;
+      color: var(--night-muted);
+    }
+
+    .qr-panel {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--pine);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .qr-panel h3 { font-size: 24px; color: #FFFFFF; }
+    .qr-panel p { font-size: 14.5px; color: #DFEFE7; max-width: 28ch; }
+    .qr-frame {
+      display: inline-block;
+      padding: 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      text-decoration: none;
+    }
+    .qr-frame img {
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      image-rendering: crisp-edges;
+    }
+    .qr-hint { font-size: 12.5px; color: #CFE5DA; }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--hairline-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(14, 20, 18, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox-dialog {
+      width: min(100%, 1260px);
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+    }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--hairline);
+      background: #F6F8F7;
+    }
+    .lightbox-head h3 { font-size: 16px; color: var(--ink); }
+    .lightbox-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 20px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .lightbox-close:hover { background: var(--surface-soft); color: var(--pine); }
+    .lightbox-body {
+      padding: 14px;
+      overflow: auto;
+      background: #EAEEEC;
+      display: flex;
+      justify-content: center;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+    .lightbox-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Motion */
+    @media (prefers-reduced-motion: no-preference) {
+      .is-entering { animation: panel-in 0.36s var(--ease) both; }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
       .nav-links { display: none; }
-      .hero { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto auto; }
-      .hero-name { grid-column: 1; min-height: 400px; }
-      .hero-statement { grid-column: 2; }
-      .hero-price { grid-column: 1; min-height: 300px; }
-      .hero-flow { grid-column: 2; }
-      .hero-proof { grid-column: 1 / 3; }
-      .module-index { grid-column: span 5; }
-      .module-detail { grid-column: span 7; }
-      .module-points { grid-template-columns: 1fr; }
-      .module-points li { min-height: 0; }
-      .module-note { grid-column: span 12; }
-      .path { grid-template-columns: 1fr 1fr; }
-      .qr-tile { grid-template-columns: 1fr; }
-      .qr-tile .qr-frame { justify-self: start; }
-      .motion-scene { grid-template-columns: minmax(210px, .8fr) minmax(0, 1.2fr); }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .wf-panel { grid-template-columns: 1fr; }
+      .workflow-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .module-stage { grid-template-columns: 1fr; }
+      .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fit-grid, .offer-grid, .faq-layout, .contact-grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .section-side-note { text-align: left; max-width: none; }
     }
-    @media (max-width: 640px) {
-      :root { --gap: 6px; }
-      body { font-size: 16px; }
-      .nav { min-height: 54px; }
-      .brand { padding: 10px 14px; font-size: 17px; }
-      .nav .join { min-height: 54px; padding: 8px 14px; font-size: 15px; }
-      .hero { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-      .hero-name { grid-column: 1 / 3; min-height: 310px; padding: 20px; }
-      .hero-name h1 { font-size: clamp(62px, 17vw, 104px); }
-      .hero-name p { font-size: 20px; }
-      .hero-price { grid-column: 1 / 3; grid-row: 2; min-height: 310px; }
-      .hero-price strong { font-size: clamp(82px, 23vw, 116px); }
-      .hero-statement { grid-column: 1 / 3; min-height: 240px; }
-      .hero-flow { grid-column: 1 / 3; min-height: 240px; }
-      .hero-proof { grid-column: 1 / 3; grid-template-columns: 1fr; }
-      .photo-strip { grid-template-columns: 1fr 1fr; }
-      .photo-strip figure { height: 210px; }
-      .photo-strip figure:nth-child(3) { grid-column: 1 / 3; height: 210px; }
-      .photo-strip figure:nth-child(3) img { width: 150%; left: -100%; }
-      .section { margin-top: 82px; }
-      .section-heading { display: block; padding: 0 10px 24px; }
-      .section-heading p { margin-top: 14px; }
-      .module-board { display: block; }
-      .module-board > * + * { margin-top: var(--gap); }
-      .module-index { padding: 22px; }
-      .module-buttons { grid-template-columns: 1fr 1fr; }
-      .module-buttons button { min-height: 52px; padding: 9px 11px; font-size: 15px; }
-      .module-detail { min-height: 0; padding: 25px; }
-      .module-note { min-height: 0; display: block; }
-      .module-note p + p { margin-top: 16px; }
-      .path { display: block; }
-      .path article { min-height: 185px; margin-top: var(--gap); }
-      .offer, .faq, .contact { display: block; }
-      .offer > * + *, .faq > * + *, .contact > * + * { margin-top: var(--gap); }
-      .offer-main { min-height: 435px; }
-      .offer-main .offer-price { font-size: clamp(88px, 25vw, 130px); }
-      .offer-includes { padding: 25px; }
-      .faq-title { padding: 25px; }
-      .faq details { padding: 0 18px; }
-      .faq summary { min-height: 68px; font-size: 18px; }
-      .contact-copy { min-height: 0; }
-      .qr-tile { padding: 26px; grid-template-columns: 1fr; }
-      .qr-tile .qr-frame { max-width: 300px; }
-      .footer { min-height: 120px; }
-      .footer strong { font-size: 13vw; }
-      .motion-board { padding: 12px; }
-      .motion-nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .motion-nav button { padding: 8px 5px; font-size: 13px; }
-      .motion-stage { min-height: 580px; }
-      .motion-scene { display: flex; flex-direction: column; align-items: stretch; padding: 18px; gap: 15px; }
-      .motion-copy { flex: 0 0 auto; gap: 9px; }
-      .motion-copy h3 { font-size: 30px; }
-      .motion-copy p { font-size: 15px; }
-      .motion-next { align-self: flex-start; }
-      .motion-art { height: 245px; flex: 1; }
-      .motion-card { padding: 12px; font-size: 14px; box-shadow: 7px 8px 0 #c6c8bd; }
-      .hot-card { width: 90%; height: 75px; top: 0; left: 5%; padding: 8px 12px; font-size: 12px; }
-      .hot-card small { margin-bottom: 4px; font-size: 10px; }
-      .hot-card:nth-child(1) { --x: 0; --y: 0px; --r: -2deg; }
-      .hot-card:nth-child(2) { --x: 0; --y: 82px; --r: 1deg; }
-      .hot-card:nth-child(3) { --x: 0; --y: 164px; --r: -1deg; }
-      .extract-card { height: 100px; }
-      .extract-card:nth-of-type(4), .extract-card:nth-of-type(5) { --y: 110px; }
-      .pain-slip { font-size: 11px; min-height: 70px; padding: 8px; }
-      .knowledge-card { height: 165px; }
-      .flip-wrap { height: 210px; }
-      .flip-face { padding: 15px; }
-      .script-lines { padding: 13px; font-size: 14px; }
-      .script-lines p { min-height: 40px; }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 24px, var(--container)); }
+      .band { padding: 60px 0; }
+      .hero-band { padding: 26px 0 42px; }
+      .hero-title { font-size: clamp(27px, 7.6vw, 35px); }
+      .mob-only-br { display: inline; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .chrome-title-full { display: none; }
+      .chrome-title-short { display: inline; }
+      .brand-tag { display: none; }
+      .brand-name { font-size: 16.5px; }
+      .topbar-cta { padding: 8px 13px; font-size: 13.5px; }
+      .hero-metrics { grid-template-columns: 1fr; gap: 12px; }
+      .contrast-grid { grid-template-columns: 1fr; }
+      .workflow-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
+      .wf-tab { padding: 8px 10px; gap: 7px; }
+      .wf-body { padding: 18px; }
+      .hot-grid, .extract-grid, .bench-kpi-row, .wiki-grid, .arch-grid, .lesson-grid, .lesson-grid.cols-2, .fit-list, .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+      .module-stage { padding: 14px; }
+      .course-panel { padding: 16px; }
+      .price-card, .benefits-card, .contact-copy, .qr-panel { padding: 24px; }
+      .wx-row { flex-direction: column; align-items: flex-start; }
+      .copy-btn { margin-left: 0; width: 100%; }
+      .chrome-status { display: none; }
+      .device-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .qr-frame img { width: 210px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
-  <div class="page">
-    <header class="nav" aria-label="主导航">
-      <a class="brand tile" href="#top">Short Video Ops</a>
-      <nav class="nav-links tile" aria-label="页面导航">
-        <a href="#modules">功能模块</a>
-        <a href="#workflow">创作流程</a>
-        <a href="#motion">成果演示</a>
-        <a href="#offer">学习权益</a>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar-shell">
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Short Video Ops 返回顶部">
+        <span class="brand-tag">内容工作台</span>
+        <span class="brand-name">Short Video Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#workflow">5 步闭环</a>
+        <a href="#modules">真实界面</a>
+        <a href="#course">系统课程</a>
+        <a href="#offer">权益与价格</a>
         <a href="#faq">常见问题</a>
       </nav>
-      <a class="join" href="#wechat">了解加入方式</a>
-    </header>
+      <a class="btn btn-primary topbar-cta" href="#wechat">¥329 咨询加入</a>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="hero" id="top" aria-label="Short Video Ops 产品介绍">
-        <div class="tile hero-name">
-          <h1><span>Short</span><span>Video Ops</span></h1>
-          <p>把短视频创作，收进自己的 Obsidian 工作台。</p>
-        </div>
-        <div class="tile hero-statement">
-          <p>让每一次选题、创作与复盘，都有迹可循。</p>
-          <p>一年答疑教学内容，让你拥有制作同款智能体的能力。</p>
-        </div>
-        <div class="tile hero-price">
-          <div><strong>¥299</strong><p class="price-copy">现价 · 原价 <s>¥699</s></p></div>
-          <div><p>带着自己的创作问题，开始动手实践</p><a class="join" href="#wechat">了解加入方式</a></div>
-          <small>插件 + 一年答疑教学内容</small>
-        </div>
-        <div class="tile hero-flow">
-          <h2>从灵感到复盘</h2>
-          <div class="flow-list" aria-label="创作流程"><span>笔记</span><span>选题</span><span>脚本</span><span>发布</span><span>复盘</span></div>
-        </div>
-        <div class="tile hero-proof">
-          <p>今天要做什么，下一步到哪里，一眼看清。</p>
-          <div class="mini-ui" data-ui aria-label="功能示意：创作工作流">
-            <div class="ui-head">Short Video Ops · 工作流</div>
-            <div class="ui-row">策略与受众　已建立创作方向</div>
-            <div class="ui-row active">选题与参考　整理创作依据</div>
-            <div class="ui-row">视频工作台　管理脚本与发布</div>
-            <div class="ui-row">知识引擎　沉淀复盘经验</div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero-band" id="top" aria-label="Short Video Ops 产品介绍">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Obsidian 本地 AI 插件 · ¥329 系统实战课免费赠品</span>
+          </div>
+          <h1 class="hero-title">
+            别让通用 AI 瞎吹彩虹屁，<br>
+            把短视频创作<br class="mob-only-br">收进<span class="accent-pine nw">本地工作台</span>。
+          </h1>
+          <p class="hero-lead">
+            热点按账号过筛、23 个对标样本拆解、遮号 7 维盲评、发后预测对账与 <strong>07-Wiki 双链沉淀</strong>。本插件对外标价 <strong>¥299</strong>，现加入 <strong>¥329《0 基础 AI 智能体系统实战课》</strong>即可免费获赠。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#wechat">
+              <span>¥329 获取课程 + 赠插件</span>
+              <span class="price-pill tabular">原价 <s>¥699</s></span>
+            </a>
+            <a class="btn btn-secondary" href="#workflow">看 5 步闭环演示 ↓</a>
+          </div>
+          <div class="hero-metrics" aria-label="工作台真实数据概览">
+            <div class="hero-metric">
+              <strong class="tabular">7 大模块</strong>
+              <span>覆盖选题、脚本、盲评与复盘</span>
+            </div>
+            <div class="hero-metric">
+              <strong class="tabular">37 条管线</strong>
+              <span>双泳道推进与复盘节奏把控</span>
+            </div>
+            <div class="hero-metric">
+              <strong class="tabular">100% 本地</strong>
+              <span>Obsidian Markdown 自由留存</span>
+            </div>
           </div>
         </div>
-      </section>
-      <div class="photo-strip" aria-label="短视频创作场景示意">
-        <figure class="tile"><img src="landing-assets/creator-triptych.png" width="2172" height="724" alt="桌上摊开的分镜笔记与拍摄相机" loading="lazy"></figure>
-        <figure class="tile"><img src="landing-assets/creator-triptych.png" width="2172" height="724" alt="拍摄前调整相机与麦克风" loading="lazy"></figure>
-        <figure class="tile"><img src="landing-assets/creator-triptych.png" width="2172" height="724" alt="对照纸面分镜复查创作安排" loading="lazy"></figure>
+
+        <div class="hero-device" aria-label="Short Video Ops 最新桌面界面预览">
+          <div class="device-chrome">
+            <div class="chrome-left">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="chrome-title"><span class="chrome-title-full">Short Video Ops · 本地工作区 已同步</span><span class="chrome-title-short">本地工作区 · 已同步</span></span>
+            </div>
+            <div class="chrome-right">
+              <span class="chrome-status">桌面端</span>
+              <button type="button" class="zoom-btn" id="hero-zoom-btn" aria-label="放大查看当前截图">高清大图 ⤢</button>
+            </div>
+          </div>
+          <div class="device-tabs" role="tablist" aria-label="首屏工作台界面快切">
+            <button type="button" class="device-tab" role="tab" aria-selected="true" data-hero-shot="dashboard">今日驾驶舱</button>
+            <button type="button" class="device-tab" role="tab" aria-selected="false" data-hero-shot="topics">选题候选池</button>
+            <button type="button" class="device-tab" role="tab" aria-selected="false" data-hero-shot="video">视频工作台</button>
+            <button type="button" class="device-tab" role="tab" aria-selected="false" data-hero-shot="pipeline">内容管线</button>
+          </div>
+          <button type="button" class="device-viewport" id="hero-shot-trigger" aria-label="点击放大查看今日驾驶舱实拍截图">
+            <img id="hero-shot-img" src="landing-assets/screenshots/01-dashboard.png" width="1454" height="934" alt="Short Video Ops 最新版今日驾驶舱界面截图：展示今日优先动作、KPI 仪表盘、2026 年 12 月发布日历与作品推进进度">
+          </button>
+          <div class="device-caption">
+            <span id="hero-shot-cap"><strong>今日驾驶舱</strong>：确认今天唯一动作，KPI 指标、发布日历与作品进度一眼看清。</span>
+            <span class="cap-hint">点击图片放大查看</span>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <section class="section" id="motion" aria-labelledby="motion-title">
-        <div class="section-heading"><h2 id="motion-title">从真实素材，到可回看的作品</h2><p>点选一个步骤，看热点、对标、痛点与个人知识如何进入选题和脚本。</p></div>
-        <div class="tile motion-board">
-          <div class="motion-nav" aria-label="成果演示步骤">
-            <button type="button" data-motion="hot" aria-pressed="true">01 获取热点</button>
-            <button type="button" data-motion="extract" aria-pressed="false">02 对标提取</button>
-            <button type="button" data-motion="pain" aria-pressed="false">03 痛点日报</button>
-            <button type="button" data-motion="knowledge" aria-pressed="false">04 知识卡片</button>
-            <button type="button" data-motion="topic" aria-pressed="false">05 正式 Topic</button>
-            <button type="button" data-motion="script" aria-pressed="false">06 视频脚本</button>
+    <!-- 5-Step Closed Loop -->
+    <section class="band" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow">Real Workflow · 5-Step Loop</span>
+            <h2 class="section-title" id="workflow-title">从 328 播翻车，到 5 步证据闭环</h2>
+            <p class="section-desc">普通创作者盲用通用 AI 写口播，常被一句“结构完美一定爆”误导；Short Video Ops 把每一步改成有来源、有门槛、可回看的工作台流程。</p>
           </div>
-          <div class="motion-stage" aria-live="polite">
-            <article class="motion-scene is-active" data-scene="hot">
-              <div class="motion-copy"><small>01 / 热点获取与分析</small><h3>从多源热点里，看到内容机会。</h3><p>当前样本归一化为 34 条候选；部分来源未成功，候选还需要判断与筛选。</p><button class="motion-next" type="button">查看对标提取 ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="motion-card hot-card" style="--i:0"><small>SOURCE 01</small>演唱会黄牛一个月获利 100 万</div>
-                <div class="motion-card hot-card" style="--i:1"><small>SOURCE 02</small>新能源汽车维修“一件难求”</div>
-                <div class="motion-card hot-card" style="--i:2"><small>SOURCE 03</small>3A 老游戏被 AI 反编译并移植网页端</div>
-                <div class="motion-badge">34 条候选</div>
+          <p class="section-side-note">以下样本均来自真实本地工作台运行记录，支持点按每一步交互体验。</p>
+        </div>
+
+        <div class="contrast-grid">
+          <article class="contrast-card contrast-bad">
+            <div class="contrast-top">
+              <span class="contrast-label">盲用通用 AI 写热点口播</span>
+              <span class="badge badge-danger">缺少定位与盲评门槛</span>
+            </div>
+            <div class="contrast-figure">
+              <strong class="tabular">328</strong>
+              <span>发布播放 · AI 评语“一定爆”</span>
+            </div>
+            <div class="contrast-stats tabular">
+              <span class="stat-chip">2s 跳出率 54%</span>
+              <span class="stat-chip">完整完播 1.1%</span>
+              <span class="stat-chip">净涨粉 +0</span>
+            </div>
+            <p class="contrast-foot">没有账号定位过滤、对标结构拆解与独立盲评，通用对话窗顺着你的意图吹彩虹屁，问题直到发出去才暴露。</p>
+          </article>
+
+          <article class="contrast-card contrast-good">
+            <div class="contrast-top">
+              <span class="contrast-label">Short Video Ops 5 步证据闭环</span>
+              <span class="badge badge-pine">真实 TOP5 #1 爆款样本</span>
+            </div>
+            <div class="contrast-figure">
+              <strong class="tabular">17.4w</strong>
+              <span>播放量 · 《姜胡说AI知识库》拆解</span>
+            </div>
+            <div class="contrast-stats tabular">
+              <span class="stat-chip">5s 留存 39.7%</span>
+              <span class="stat-chip">点赞 5.1k</span>
+              <span class="stat-chip">单条涨粉 +733</span>
+            </div>
+            <p class="contrast-foot">热点先过筛、拆爆款只学结构不抄文案、关小黑屋遮号盲评、发后预测对账反推校准，数据越跑越贴合你的账号。</p>
+          </article>
+        </div>
+
+        <div class="workflow-stage" id="wf-stage">
+          <div class="workflow-nav" role="tablist" aria-label="5 步闭环交互步骤">
+            <button type="button" class="wf-tab" role="tab" aria-selected="true" data-wf="1">
+              <span class="wf-num">01</span>
+              <span class="wf-label">热点过筛<small>按账号定位</small></span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf="2">
+              <span class="wf-num">02</span>
+              <span class="wf-label">拆解对标<small>严禁洗稿</small></span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf="3">
+              <span class="wf-num">03</span>
+              <span class="wf-label">遮号盲评<small>7 维打分</small></span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf="4">
+              <span class="wf-num">04</span>
+              <span class="wf-label">对账校准<small>v1 → v2 进化</small></span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf="5">
+              <span class="wf-num">05</span>
+              <span class="wf-label">知识回流<small>07-Wiki 双链</small></span>
+            </button>
+          </div>
+
+          <div class="wf-body">
+            <!-- Step 1 -->
+            <div class="wf-panel is-entering" data-wf-panel="1" role="tabpanel">
+              <div class="wf-copy">
+                <div>
+                  <span class="badge badge-pine">今日驾驶舱 · 热点工作台</span>
+                  <h3>热点按账号定位过筛，先砍掉无关热闹</h3>
+                  <p>不是榜单上什么火就拍什么。一键切换「按账号定位」，自动折走 46 条泛娱乐热搜，只留下真正贴合你受众的 2 条高匹配切口。</p>
+                  <ul class="wf-points">
+                    <li>多源热点归一化进本地池，保留来源与热度记录</li>
+                    <li>支持按账号定位、最近关注话题或全量视图切换</li>
+                    <li>符合定位的候选一键展开切入角度并进入选题池</li>
+                  </ul>
+                </div>
+                <div class="wf-foot">
+                  <button type="button" class="btn btn-primary" data-wf-next="2">下一步：拆解对标样本 →</button>
+                </div>
               </div>
-            </article>
-            <article class="motion-scene" data-scene="extract" hidden>
-              <div class="motion-copy"><small>02 / 对标视频与评论</small><h3>一个链接，拆成四份可用材料。</h3><p>逐字稿、结构化笔记、分析报告与评论分析，保留在自己的知识库里。</p><button class="motion-next" type="button">查看痛点日报 ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="extract-link">对标样本 · 姜胡说　→　提取完整内容</div>
-                <div class="motion-card extract-card" style="--i:0"><small>OUTPUT 01</small>逐字稿</div>
-                <div class="motion-card extract-card" style="--i:1"><small>OUTPUT 02</small>结构化笔记</div>
-                <div class="motion-card extract-card" style="--i:2"><small>OUTPUT 03</small>分析报告</div>
-                <div class="motion-card extract-card" style="--i:3"><small>OUTPUT 04</small>评论分析</div>
+              <div class="ui-sim">
+                <div class="ui-sim-bar">
+                  <span class="ui-sim-title">热点工作台 · 聚焦设置</span>
+                  <span class="ui-sim-sub">点击下方按钮体验筛选</span>
+                </div>
+                <div class="focus-toggle-group" aria-label="热点聚焦设置模拟">
+                  <button type="button" class="focus-btn" aria-pressed="true" data-hot-mode="account">按账号定位</button>
+                  <button type="button" class="focus-btn" aria-pressed="false" data-hot-mode="recent">按最近关注话题</button>
+                  <button type="button" class="focus-btn" aria-pressed="false" data-hot-mode="all">全量不筛选（演示）</button>
+                </div>
+                <div class="hot-result-bar" id="hot-result-bar">
+                  <span><strong>已滤除 46 条</strong>无关泛娱乐热搜</span>
+                  <span class="badge badge-pine">保留 2 条高匹配选题</span>
+                </div>
+                <div class="hot-grid" id="hot-grid">
+                  <div class="hot-item" data-match="high">
+                    <div class="hot-item-head"><span>AI / 效率 · 匹配 94%</span><span class="badge badge-pine">推荐入池</span></div>
+                    <strong>普通人下班用本地知识库搭 AI 工作台</strong>
+                    <p>切口：从“资料越存越乱”切入演示最小闭环</p>
+                  </div>
+                  <div class="hot-item" data-match="high">
+                    <div class="hot-item-head"><span>工具实测 · 匹配 89%</span><span class="badge badge-pine">推荐入池</span></div>
+                    <strong>30 元档 AI 工具怎么排回本顺序</strong>
+                    <p>切口：用真实账单对比先开哪项、避开哪项</p>
+                  </div>
+                  <div class="hot-item is-filtered" data-match="low">
+                    <div class="hot-item-head"><span>泛娱乐 · 已折叠</span><span>偏离定位</span></div>
+                    <strong>某明星剧集热搜榜单波动</strong>
+                    <p>与账号核心受众无交集，默认不消耗选题精力</p>
+                  </div>
+                  <div class="hot-item is-filtered" data-match="low">
+                    <div class="hot-item-head"><span>赛事八卦 · 已折叠</span><span>偏离定位</span></div>
+                    <strong>晚间赛事花边短视频二创</strong>
+                    <p>虽有公共热度，但难以承接后续粉丝与业务</p>
+                  </div>
+                </div>
               </div>
-            </article>
-            <article class="motion-scene" data-scene="pain" hidden>
-              <div class="motion-copy"><small>03 / 今日痛点与正式痛点库</small><h3>日报记录信号，正式库留住依据。</h3><p>11 月 3 日日报记录观察；选中的既有正式痛点来自 10 月 26 日，来源和状态可回看。</p><button class="motion-next" type="button">查看知识卡片 ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="pain-window"><div class="pain-stream">
-                  <div class="pain-column"><div class="pain-slip">教程型内容：高收藏、低完播</div><div class="pain-slip">开场 5 秒留存成为瓶颈</div><div class="pain-slip">评论中的顾虑可作选题</div></div>
-                  <div class="pain-column"><div class="pain-slip">长口播与观看耐心错配</div><div class="pain-slip">观众反复索取模板与成品</div><div class="pain-slip">知识工具视频：中段信息流失</div></div>
-                  <div class="pain-column"><div class="pain-slip">听得懂但不会做</div><div class="pain-slip">需要可照做的最小闭环</div><div class="pain-slip">方法论到能跑起来</div></div>
-                </div></div>
-                <div class="pain-picked">正式痛点：方法论 → 能跑起来的最后一公里</div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wf-panel" data-wf-panel="2" role="tabpanel" hidden>
+              <div class="wf-copy">
+                <div>
+                  <span class="badge badge-pine">选题与参考 · 对标研究</span>
+                  <h3>拆解 23 个对标样本，只学结构不抄文案</h3>
+                  <p>从本地对标账号库读取高互动样本与评论区数据，把爆款拆成逐字稿、结构笔记、分析报告与评论痛点四份材料，再生成你的初稿 v1。</p>
+                  <ul class="wf-points">
+                    <li>真实样本 7703588613866474767：点赞 29,741 / 收藏 20,652</li>
+                    <li>评论区采集 100/100 条完整分页，提炼真实观众关注点</li>
+                    <li>红线约束：严禁洗稿与搬运原话，只复用骨架与切口</li>
+                  </ul>
+                </div>
+                <div class="wf-foot">
+                  <button type="button" class="btn btn-primary" data-wf-next="3">下一步：关小黑屋遮号盲评 →</button>
+                </div>
               </div>
-            </article>
-            <article class="motion-scene" data-scene="knowledge" hidden>
-              <div class="motion-copy"><small>04 / 个人笔记与知识卡</small><h3>把日常笔记，沉淀为创作证据。</h3><p>真实概念与个人笔记可整理为知识卡；示例知识卡仍是草稿，来源会保留。</p><button class="motion-next" type="button">查看正式 Topic ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="motion-card knowledge-card" style="--i:0"><small>CONCEPT 01</small>本地知识库</div>
-                <div class="motion-card knowledge-card" style="--i:1"><small>CONCEPT 02</small>边用边学</div>
-                <div class="motion-card knowledge-card" style="--i:2"><small>NOTE 03</small>知识库要服务于业务</div>
-                <div class="motion-card knowledge-card" style="--i:3"><small>CONCEPT 04</small>Markdown</div>
-                <div class="knowledge-output">个人笔记 → 知识卡草稿</div>
+              <div class="ui-sim">
+                <div class="ui-sim-bar">
+                  <span class="ui-sim-title">样本详情 · 7703588613866474767</span>
+                  <span class="ui-sim-sub">对标账号库 (23) · 姜胡说</span>
+                </div>
+                <div class="bench-card">
+                  <div class="bench-meta">
+                    <span class="badge badge-pine">采集：已自动写入</span>
+                    <span class="badge badge-info">评论分析：已分析 · 100/100 条</span>
+                  </div>
+                  <strong>《一个人就能开公司》对标结构拆解</strong>
+                  <div class="bench-kpi-row tabular">
+                    <div class="bench-kpi"><strong>29,741</strong><span>点赞</span></div>
+                    <div class="bench-kpi"><strong>20,652</strong><span>收藏</span></div>
+                    <div class="bench-kpi"><strong>353</strong><span>评论</span></div>
+                    <div class="bench-kpi"><strong>6,110</strong><span>分享</span></div>
+                  </div>
+                </div>
+                <div class="extract-grid">
+                  <div class="extract-box">
+                    <strong>1. 爆款骨架提炼</strong>
+                    <p>反常识开场 → 痛点具象化 → 3 步最小落地路径 → 评论区互动钩子。</p>
+                  </div>
+                  <div class="extract-box">
+                    <strong>2. 评论区真痛点</strong>
+                    <p>观众高频卡在“听得懂方法论，但不知道怎么装起来跑第一遍”。</p>
+                  </div>
+                  <div class="extract-box">
+                    <strong>3. 绑入个人证据</strong>
+                    <p>调用你本地 Vault 的个人经验与知识卡片，替换成自己的案例。</p>
+                  </div>
+                  <div class="extract-box">
+                    <strong>4. 生成初稿 v1</strong>
+                    <p>保存为普通 Markdown 脚本文件，保留版本记录进入盲评环节。</p>
+                  </div>
+                </div>
+                <div class="no-copy-banner">
+                  <span>红线边界：严禁洗稿 · 不抄文案 · 仅提炼结构与评论痛点</span>
+                  <span class="mono">初稿 v1 → 待盲评</span>
+                </div>
               </div>
-            </article>
-            <article class="motion-scene" data-scene="topic" hidden>
-              <div class="motion-copy"><small>05 / 候选到正式 Topic</small><h3>候选翻成有证据的选题。</h3><p>这是一条独立的真实记录：策略 v1、正式 Pain 与 4 条知识引用已绑定。</p><button class="motion-next" type="button">查看视频脚本 ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="flip-wrap"><div class="flip-face"><small>CANDIDATE / 候选</small><strong>我拒了 1100 一条的商单</strong></div><div class="flip-face back"><small>TOPIC / 正式选题</small><strong>拒了豆包 1100 一条的商单：普通人下班学 AI，怎么把个人 IP 跑成报价</strong></div></div>
-                <div class="knowledge-output">策略 v1 · 正式 Pain · 4 条知识引用</div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wf-panel" data-wf-panel="3" role="tabpanel" hidden>
+              <div class="wf-copy">
+                <div>
+                  <span class="badge badge-pine">视频工作台 · 独立盲评隔离</span>
+                  <h3>关小黑屋遮号盲评，<br>拒绝一切<span class="nw">彩虹屁</span></h3>
+                  <p>盲评会在独立隔离上下文中运行，强行遮蔽账号名、粉丝数与历史战绩，只对着脱敏脚本和 7 维 Rubric（ER/HP/QL/NA/AB/SR/SAT）硬碰硬打分。</p>
+                  <ul class="wf-points">
+                    <li>切换右侧「第 1 轮 / 第 2 轮」，查看真实打回重改过程</li>
+                    <li>改写前 5 秒反差钩子后，HP 从 1 分提升到 4 分</li>
+                    <li>通过后解锁 7 点步进条前 4 步，进入拍摄与剪辑</li>
+                  </ul>
+                </div>
+                <div class="wf-foot">
+                  <button type="button" class="btn btn-primary" data-wf-next="4">下一步：预测对账与校准 →</button>
+                </div>
               </div>
-            </article>
-            <article class="motion-scene" data-scene="script" hidden>
-              <div class="motion-copy"><small>06 / Video 与脚本</small><h3>脚本进入可追踪的版本流。</h3><p>示例由人工编辑并冻结为 v3，随后进入七维盲评；当前仍待发布，发布由创作者决定。</p><button class="motion-next" type="button">从热点再看一遍 ↗</button></div>
-              <div class="motion-art" aria-hidden="true">
-                <div class="script-page"><div class="script-bar">SCRIPT / FROZEN V3 · 人工编辑</div><div class="script-lines"><p>五条视频都得全程录屏，我还不能出镜！</p><p>第一条商单来了，对方出 5500 块，让我拍 5 条视频。</p><p>我白天上班，下班后学 AI、拍视频。</p><p>脚本审核通过了，结果卡在一个要求上。</p></div></div>
-                <div class="script-history">Topic → Video → 人工编辑 → 冻结 v3</div>
+              <div class="ui-sim">
+                <div class="ui-sim-bar">
+                  <span class="ui-sim-title">盲评隔离会话 · 7 维 Rubric</span>
+                  <div class="round-switch" aria-label="切换盲评轮次">
+                    <button type="button" class="round-btn" data-round="1" aria-pressed="false">第 1 轮（打回）</button>
+                    <button type="button" class="round-btn" data-round="2" aria-pressed="true">第 2 轮（过关）</button>
+                  </div>
+                </div>
+                <div class="mask-row" aria-label="已遮蔽的身份信息">
+                  <span class="mask-chip">已遮蔽：账号名</span>
+                  <span class="mask-chip">已遮蔽：粉丝数</span>
+                  <span class="mask-chip">已遮蔽：历史战绩</span>
+                </div>
+                <div class="blind-card" id="blind-card">
+                  <div class="blind-head">
+                    <strong id="blind-title">《30块 Google Pro 的7项权益…》 · 第 2 轮盲评</strong>
+                    <span class="badge badge-pine tabular" id="blind-stamp">过关放行 · 综合 5.7/10</span>
+                  </div>
+                  <div class="rubric-line" id="blind-scores">
+                    <span class="rubric-score">ER 3</span>
+                    <span class="rubric-score is-hi">HP 4</span>
+                    <span class="rubric-score">QL 3</span>
+                    <span class="rubric-score">NA 3</span>
+                    <span class="rubric-score">AB 3</span>
+                    <span class="rubric-score">SR 3</span>
+                    <span class="rubric-score">SAT 1</span>
+                  </div>
+                  <div class="blind-note" id="blind-note">
+                    重写前 5 秒“按回本顺序重排，先开哪几样、哪几样先别碰”的反差利益钩子后，HP 钩子分由 1 分跃升至 4 分，符合拍摄门槛，准予进入第 4/7 步拍摄与剪辑。
+                  </div>
+                  <div class="stepper-7" id="blind-stepper" aria-label="7 点作品进度条">
+                    <span class="step-node done"><span class="step-dot"></span>01 灵感</span>
+                    <span class="step-node done"><span class="step-dot"></span>02 立项</span>
+                    <span class="step-node done"><span class="step-dot"></span>03 脚本</span>
+                    <span class="step-node done"><span class="step-dot"></span>04 拍摄</span>
+                    <span class="step-node"><span class="step-dot"></span>05 待发</span>
+                    <span class="step-node"><span class="step-dot"></span>06 复盘</span>
+                    <span class="step-node"><span class="step-dot"></span>07 归档</span>
+                  </div>
+                </div>
               </div>
-            </article>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="wf-panel" data-wf-panel="4" role="tabpanel" hidden>
+              <div class="wf-copy">
+                <div>
+                  <span class="badge badge-pine">数据采集与校准 · 预测对账</span>
+                  <h3>发后拿真实数据对账，把 Rubric 越校越准</h3>
+                  <p>发布后由你在桌面端主动发起数据采集，把发前预测和发后表现放进同一张表里逐条对账。猜偏的样本不是失败，而是升级评分标准的最佳证据。</p>
+                  <ul class="wf-points">
+                    <li>37 条管线沉淀：15 条待复盘 / 20 条已复盘 / 2 条制作中</li>
+                    <li>定位留存曲线“第 2 秒剧烈断层”，反查开场兑现问题</li>
+                    <li>经你在对话中确认后，生成不可变 Rubric 新版本</li>
+                  </ul>
+                </div>
+                <div class="wf-foot">
+                  <button type="button" class="btn btn-primary" data-wf-next="5">下一步：痛点回流与双链 →</button>
+                </div>
+              </div>
+              <div class="ui-sim">
+                <div class="ui-sim-bar">
+                  <span class="ui-sim-title">预测对账摘要 · 留存断层诊断</span>
+                  <span class="ui-sim-sub">桌面端主动采集</span>
+                </div>
+                <div class="reconcile-card">
+                  <strong>真实视频对账记录（学生认证几秒通过…）</strong>
+                  <div class="reconcile-tags">
+                    <span class="badge badge-pine">预测：命中</span>
+                    <span class="badge badge-info">数据：新鲜</span>
+                    <span class="badge badge-amber">基线：第 1 版</span>
+                  </div>
+                </div>
+                <div class="curve-box">
+                  <svg viewBox="0 0 460 150" role="img" aria-label="留存曲线对比：328 播翻车样本在第 2 秒出现剧烈断层，17.4w 爆款样本留存更平缓">
+                    <line x1="36" y1="20" x2="36" y2="124" stroke="#DCE4DF" stroke-width="1.5"/>
+                    <line x1="36" y1="124" x2="440" y2="124" stroke="#DCE4DF" stroke-width="1.5"/>
+                    <line x1="36" y1="72" x2="440" y2="72" stroke="#EEF2F0" stroke-dasharray="4 4"/>
+                    <text x="6" y="25" font-size="11" fill="#53635D" font-family="monospace">100%</text>
+                    <text x="12" y="76" font-size="11" fill="#53635D" font-family="monospace">50%</text>
+                    <text x="18" y="127" font-size="11" fill="#53635D" font-family="monospace">0%</text>
+                    <text x="36" y="142" font-size="11" fill="#53635D" font-family="monospace">0s</text>
+                    <text x="112" y="142" font-size="11" fill="#C53B3B" font-family="monospace" font-weight="600">2s 断层</text>
+                    <text x="210" y="142" font-size="11" fill="#53635D" font-family="monospace">5s</text>
+                    <text x="398" y="142" font-size="11" fill="#53635D" font-family="monospace">完播</text>
+                    <!-- 17.4w curve -->
+                    <path d="M 36 22 Q 110 56, 214 82 T 436 116" fill="none" stroke="#2E6A54" stroke-width="3" stroke-linecap="round"/>
+                    <!-- 328 flop curve -->
+                    <path d="M 36 22 L 116 92 Q 170 112, 214 116 L 436 122" fill="none" stroke="#C53B3B" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+                    <circle cx="116" cy="92" r="5" fill="#C53B3B"/>
+                    <circle cx="214" cy="82" r="4.5" fill="#2E6A54"/>
+                    <text x="234" y="64" font-size="11.5" fill="#225A46" font-weight="600">17.4w 样本 · 5s 留存 39.7%</text>
+                    <text x="128" y="102" font-size="11.5" fill="#C53B3B" font-weight="600">328 播 · 2s 跳出 54%</text>
+                  </svg>
+                </div>
+                <div class="evolve-row">
+                  <span><strong>校准提案：</strong>依据猜偏样本提升开场钩子权重（<strong>Rubric v1 → v2</strong>）</span>
+                  <span class="mono">需人工确认后生效</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="wf-panel" data-wf-panel="5" role="tabpanel" hidden>
+              <div class="wf-copy">
+                <div>
+                  <span class="badge badge-pine">知识引擎 · 07-Wiki 长期资产</span>
+                  <h3>痛点去噪后人工拍板，沉淀成自己的双链 Wiki</h3>
+                  <p>23 个对标账号的评论和 37 条作品复盘，先经去噪漏斗筛选出真痛点（5/5），再由你点击「人工确认入库」，写入本地 Obsidian <code class="mono">07-Wiki</code> 知识卡片。</p>
+                  <ul class="wf-points">
+                    <li>AI 负责整理和提议，正式入库始终由创作者拍板</li>
+                    <li>双色竖条知识卡：外绿条标识概念卡，内蓝条记录类型元数据</li>
+                    <li>沉淀的卡片直接成为下一条选题与脚本的受信证据</li>
+                  </ul>
+                </div>
+                <div class="wf-foot">
+                  <button type="button" class="btn btn-secondary" data-wf-next="1">↺ 回到第 01 步再看一遍</button>
+                </div>
+              </div>
+              <div class="ui-sim">
+                <div class="ui-sim-bar">
+                  <span class="ui-sim-title">痛点回流漏斗 → 07-Wiki/05-concepts</span>
+                  <span class="ui-sim-sub">点击右侧按钮模拟确认</span>
+                </div>
+                <div class="funnel-bar">
+                  <div>
+                    <strong style="font-size:14px;">23 对标评论 + 37 条复盘 → 去噪筛出 5/5 真痛点</strong>
+                    <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">待确认写入本地 07-Wiki（保留来源双链）</div>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="approve-wiki-btn" aria-pressed="false">人工确认入库</button>
+                </div>
+                <div class="wiki-grid" id="wiki-preview-grid">
+                  <div class="wiki-card">
+                    <strong>本地知识库</strong>
+                    <p>创作素材与复盘全部落在可控的 Markdown 文件里，不被单个平台锁死。</p>
+                    <div class="wiki-meta">类型: concept · 07-Wiki</div>
+                  </div>
+                  <div class="wiki-card">
+                    <strong>业务场景驱动的知识库</strong>
+                    <p>不为建库而建库，每张卡片直接服务下一次选题、写稿与对标分析。</p>
+                    <div class="wiki-meta">类型: concept · 07-Wiki</div>
+                  </div>
+                  <div class="wiki-card">
+                    <strong>SCQA 框架</strong>
+                    <p>结合高留存样本总结的情境—冲突—问题—答案结构，用于开场钩子改写。</p>
+                    <div class="wiki-meta">类型: concept · 07-Wiki</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="modules" aria-labelledby="modules-title">
-        <div class="section-heading"><h2 id="modules-title">七大模块，围绕一条创作线</h2></div>
-        <div class="module-board">
-          <div class="tile module-index"><h3>选择一个模块</h3><div class="module-buttons" aria-label="功能模块切换">
-            <button type="button" aria-pressed="true" data-module="dashboard">今日驾驶舱</button>
-            <button type="button" aria-pressed="false" data-module="pipeline">内容管线</button>
-            <button type="button" aria-pressed="false" data-module="strategy">策略与受众</button>
-            <button type="button" aria-pressed="false" data-module="topics">选题与参考</button>
-            <button type="button" aria-pressed="false" data-module="video">视频工作台</button>
-            <button type="button" aria-pressed="false" data-module="data">数据采集与校准</button>
-            <button type="button" aria-pressed="false" data-module="knowledge">知识引擎</button>
-          </div></div>
-          <div class="tile module-detail" aria-live="polite"><h3 id="module-name">今日驾驶舱</h3><p class="module-description" id="module-description">汇总当前创作状态、阻塞与待处理任务，把注意力放回今天最该推进的一件事。</p><ul class="module-points" id="module-points"><li>看清当前进度与待处理事项</li><li>找到阻塞创作的关键问题</li><li>确定今天最值得推进的一步</li></ul><p class="detail-foot" id="module-path">从现状出发，找到下一步。</p></div>
-          <div class="tile module-note"><p>创作记录在自己的 Vault 里持续生长。</p><p>插件运行在 Obsidian 中；普通内容保存在可读、可编辑的 Markdown 里。</p></div>
+    <!-- 7 Real Modules Tour -->
+    <section class="band" id="modules" aria-labelledby="modules-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow">Actual Interface · 7 Modules</span>
+            <h2 class="section-title" id="modules-title">七大真实模块，直接长在你的 Obsidian 里</h2>
+            <p class="section-desc">以下界面均取自 2026 年 12 月最新桌面版实拍截图（已剔除含调试路径或悬停遮挡的帧）；未单独展开的两个管理视图以结构卡片诚实呈现。</p>
+          </div>
+          <p class="section-side-note">点击任意截图，可放大看清按钮与细节。</p>
         </div>
-      </section>
 
-      <section class="section" id="workflow" aria-labelledby="workflow-title">
-        <div class="section-heading"><h2 id="workflow-title">一条能回看的创作路径</h2><p>每一段工作都留下依据，发布后的结果继续帮助下一条内容。</p></div>
-        <div class="path">
-          <article class="tile" style="--step:1"><h3>确定方向</h3><p>梳理账号定位、受众痛点、已有知识与外部参考，让选题有来源。</p></article>
-          <article class="tile" style="--step:2"><h3>组织创作</h3><p>在单视频工作台中管理脚本、拍摄准备与发布信息。</p></article>
-          <article class="tile" style="--step:3"><h3>回收表现</h3><p>发布后由你主动采集数据，比较原先判断与真实表现。</p></article>
-          <article class="tile" style="--step:4"><h3>沉淀方法</h3><p>把复盘变成受众观察、稳定写法和长期可用的知识资产。</p></article>
+        <div class="module-tabs" role="tablist" aria-label="七大插件模块切换">
+          <button type="button" class="mod-tab" role="tab" aria-selected="true" data-mod="dashboard">今日驾驶舱</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="pipeline">内容管线</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="strategy">策略与受众</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="topics">选题与参考</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="video">视频工作台</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="calibrate">数据采集与校准</button>
+          <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod="knowledge">知识引擎</button>
         </div>
-      </section>
 
-      <section class="section" id="offer" aria-labelledby="offer-title">
-        <div class="offer">
-          <div class="tile offer-main"><h2 id="offer-title">一年答疑教学，学会制作同款智能体</h2><div><p>原价 <s>¥699</s>　现价</p><div class="offer-price">¥299</div></div><a class="join" href="#wechat">了解加入方式</a></div>
-          <div class="tile offer-includes"><h3>一次加入，获得这些权益</h3><div class="include-list">
-            <div><strong>永久体验插件最新版</strong><p>付费用户永久体验 Short Video Ops 最新版；基础版更新晚两个月。</p></div>
-            <div><strong>一年答疑教学内容</strong><p>围绕实际制作过程答疑，覆盖编程、AI、GitHub 与 AI 工具基础。</p></div>
-            <div><strong>学习制作同款智能体</strong><p>沿着插件的实际工作流，从基础到动手实践，逐步掌握制作方法。</p></div>
-          </div><p class="offer-note">教学与答疑的具体安排请添加微信了解。</p></div>
+        <div class="module-stage" id="module-stage" role="tabpanel" aria-live="polite">
+          <div class="module-media" id="module-media">
+            <!-- populated by JS & default initial state -->
+            <div class="subview-bar" id="subview-bar" hidden>
+              <div class="subview-pills" id="subview-pills"></div>
+            </div>
+            <button type="button" class="shot-frame" id="mod-shot-btn" aria-label="放大查看今日驾驶舱实拍截图">
+              <img id="mod-shot-img" src="landing-assets/screenshots/01-dashboard.png" width="1454" height="934" alt="今日驾驶舱真实截图" loading="lazy">
+            </button>
+            <div class="shot-caption" id="mod-shot-caption">
+              <span>实拍来源：Short Video Ops 桌面端 · 今日驾驶舱</span>
+              <span style="color:var(--pine); font-weight:600;">点击图片放大 ⤢</span>
+            </div>
+            <div class="arch-view" id="mod-arch-view" hidden></div>
+          </div>
+
+          <div class="module-info">
+            <span class="badge badge-pine" id="mod-badge" style="align-self:flex-start;">桌面实拍截图</span>
+            <h3 id="mod-title">今日驾驶舱</h3>
+            <p class="mod-lead" id="mod-desc">把今天唯一最该推进的动作放在首屏，汇总发布缓冲 Buffer、本月节奏、管线卡点与复盘闭环，不用再在几十个文件里翻找进度。</p>
+            <ul class="mod-bullets" id="mod-bullets">
+              <li>顶部直显今日优先阻塞与快捷入口（新建灵感 / 数据采集 / 任务中心）</li>
+              <li>4 张核心 KPI + 2026 年 12 月发布日历，一眼掌握断更风险</li>
+              <li>内置作品推进进度卡片与高播再提炼榜单，复盘不再拖延</li>
+            </ul>
+            <p class="mod-source" id="mod-source">数据形态：界面状态读取本地 Vault，平台数据仅在你主动发起时采集。</p>
+          </div>
         </div>
-      </section>
 
-      <section class="section faq" id="faq" aria-labelledby="faq-title">
-        <div class="tile faq-title"><h2 id="faq-title">你可能还想知道</h2></div>
+        <div class="local-promise">
+          <div>
+            <strong>所有创作资产，全部留在你自己的 Obsidian 本地仓库</strong>
+            <p>脚本、痛点、复盘和知识卡片均保存为普通可读、可编辑的 Markdown 文件；任务状态与结构化指标分离存储，绝不把你的经验锁进封闭云端。</p>
+          </div>
+          <span class="badge badge-dark">Markdown · 双链 · 离线可用</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Gift Section -->
+    <section class="band" id="course" aria-labelledby="course-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow">Bonus Plugin Inside The Course</span>
+            <h2 class="section-title" id="course-title">不止送你现成插件，更带你学会做同款智能体</h2>
+            <p class="section-desc">Short Video Ops 也是主讲人<strong>一文同学</strong>《0 基础 AI 智能体系统实战课》的王牌赠品。从 0 掌握办公提效、Skills 封装、LLM Wiki 第二大脑到 Obsidian 插件实战，既拿成品，也握方法。</p>
+          </div>
+          <p class="section-side-note">已上线 22 节实录（3 小时 59 分）· 后续 1 年持续更新实测新内容。</p>
+        </div>
+
+        <div class="course-shell">
+          <div class="course-tabs" role="tablist" aria-label="系统实战课大纲切换">
+            <button type="button" class="course-tab" role="tab" aria-selected="true" data-course="basic">入门基础篇（00–17 课 · 已上线 18 节）</button>
+            <button type="button" class="course-tab" role="tab" aria-selected="false" data-course="advanced">进阶第二大脑篇（18–21 课 · 已上线 4 节）</button>
+            <button type="button" class="course-tab" role="tab" aria-selected="false" data-course="roadmap">一年持续更新路线</button>
+          </div>
+
+          <div class="course-panel is-entering" data-course-panel="basic" role="tabpanel">
+            <div class="lesson-grid">
+              <article class="lesson-card">
+                <span class="lesson-meta">模块 01 · 00–04 课 · 30m</span>
+                <h3>认知破冰：大白话看懂 Agent</h3>
+                <p>从“AI 不只是聊天”、代码底层、Harness（马与缰绳）到 GUI 与 CLI 黑框形态，彻底破除“一句提示词神技”的迷思。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">模块 02 · 05–08 课 · 18m</span>
+                <h3>API 省钱与客户端配置</h3>
+                <p>讲透峰谷时段与 Prompt 缓存命中省钱逻辑；带你领硅基流动 ¥16 体验券、配通 Cherry Studio 多模型。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">模块 03 · 09–10 课 · 59m</span>
+                <h3>硬核办公实战（核心长课）</h3>
+                <p>批量筛选简历输出 Excel；41 分钟实战图片型 PDF 报销核销 + 双角色交叉核对 + 5 模块 HTML 交互仪表盘（实测跑 80 万+ Token 仅花约 ¥0.7）。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">模块 04 · 11–14 课 · 28m</span>
+                <h3>Skills 技能封装与跨平台迁移</h3>
+                <p>拆解开源 <code class="mono">douyin-obsidian</code> Skill；一键封装报销 Skill，正向迁入 WorkBuddy、反向移植市场技能守住隐私。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">模块 05 · 15–17 课 · 27m</span>
+                <h3>本地 RAG 与个人智能体</h3>
+                <p>搭建本地安全 RAG、打通腾讯 ima MCP 查公文模板，并从零组装个人智能体「论小周」。</p>
+              </article>
+              <article class="lesson-card" style="background:var(--surface-soft); border-color:#BFD5CA;">
+                <span class="lesson-meta">学习门槛 · 零代码</span>
+                <h3>不要求你会写一行代码</h3>
+                <p>遇到必须看懂的命令行或 HTML，都用生活类比带你“看得懂、改得动就行”，专注真实办公与创作结果。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="course-panel" data-course-panel="advanced" role="tabpanel" hidden>
+            <div class="lesson-grid cols-2">
+              <article class="lesson-card">
+                <span class="lesson-meta">第 18 课 · 06m24s</span>
+                <h3>RAG 与 LLM Wiki 的对比</h3>
+                <p>用“外卖员现找现拼 vs 提前加工”分清两代知识库架构，掌握海量 PDF 用 RAG、个人零散笔记用 LLM Wiki 的选型法则。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">第 19 课 · 40m03s · 密度巅峰</span>
+                <h3>LLM Wiki 个人第二大脑实战</h3>
+                <p>一个目录兼容多端 Agent 隐藏规则；演示 12 步预编译、关联查询、概念碰撞与查询合成省 Token，附法考错题库与灵感库成品看板。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">第 20 课 · 06m17s</span>
+                <h3>认识并使用 Markdown 省 Token</h3>
+                <p>为什么 AI 最爱 Markdown 和 HTML？5 分钟掌握足够实操的核心语法、公式与本地图片归档，大幅降低识别成本。</p>
+              </article>
+              <article class="lesson-card" style="background:var(--surface-soft); border-color:#BFD5CA;">
+                <span class="lesson-meta">第 21 课 · 22m09s · 手把手带装本插件</span>
+                <h3>Obsidian 生态与 Short Video Ops 安装排障</h3>
+                <p>演示双链、图谱与 Claudian 接本地 CLI；现场手动安装本插件与 <code class="mono">douyin-obsidian</code> Skill、排查真实缺依赖报错并提取对标样本。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="course-panel" data-course-panel="roadmap" role="tabpanel" hidden>
+            <div class="lesson-grid">
+              <article class="lesson-card">
+                <span class="lesson-meta">预告 · 跨端协作</span>
+                <h3>跨 Agent 共享个人长期记忆</h3>
+                <p>接续第 21 课结尾，让不同智能体工具共用你的写作习惯、日常记录与项目进度，切换软件不再从头交代。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">预告 · 免费同步</span>
+                <h3>Git 零基础与 Obsidian 多端同步</h3>
+                <p>用清晰的图形化步骤带跑版本备份与多端同步，帮你建立安全可靠的免费替代方案。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">预告 · 办公与规则</span>
+                <h3>AGENTS.md 决策、会议核查与 PPT</h3>
+                <p>深化 <code class="mono">Prompt / Rules / Skills</code> 分层体系，补充会议纪要事实核查、Excel 口径分析与 AI 定制 PPT 实操。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">预告 · 自动化</span>
+                <h3>MCP 协议、定时任务与多 Agent 协同</h3>
+                <p>第三方只读 MCP 配置实战、WorkBuddy 定时任务自动化、并发冲突处理与毕业项目综合验收。</p>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-meta">筹备中 · 生态扩展</span>
+                <h3>AI 口播动效剪辑工作台</h3>
+                <p>后续打磨完成的 AI 口播动效剪辑工作台及实测好用的 CLI 新工具，也会持续在学员群分享。</p>
+              </article>
+              <article class="lesson-card" style="background:var(--surface-soft); border-color:#BFD5CA;">
+                <span class="lesson-meta">更新周期承诺</span>
+                <h3>自订阅起 1 年内持续更新</h3>
+                <p>课程新技巧与新实录更新周期为 1 年；赠品 Short Video Ops 工作台发现 Bug 或迭代会持续修复更新。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card">
+            <h3>特别适合这 4 类实干派</h3>
+            <ul class="fit-list">
+              <li><strong>短视频 / 自媒体创作者</strong>直接用上 Short Video Ops，打通对标拆解、痛点、盲评与复盘。</li>
+              <li><strong>高频办公职场人</strong>把简历筛选、报销核对、图表汇报与公文文档交给 Agent 提效。</li>
+              <li><strong>知识管理与考证人群</strong>用 Obsidian + LLM Wiki 建起越用越有复利的个人第二大脑。</li>
+              <li><strong>不想踩坑没人问的新手</strong>有明确工具清单、专属群省钱攻略与老师本人 1 对 1 排障兜底。</li>
+            </ul>
+          </div>
+          <div class="fit-card warn">
+            <h3>先说清楚不适合谁</h3>
+            <p>如果你的目标是学完立刻跳槽、转行去大厂应聘 AI 应用开发岗，那这门课<strong>并不适合你</strong>。</p>
+            <p style="margin-top:10px;">我们不画大饼、不教底层算法，只做一件实在事：用零代码把 AI 变成每天替你干活的“数字员工”，省下本职重复劳动时间，去拓展你的副业与创作资产。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer & Pricing -->
+    <section class="band" id="offer" aria-labelledby="offer-title">
+      <div class="wrap">
+        <div class="offer-grid">
+          <div class="price-card">
+            <div>
+              <span class="badge">限时特惠 · 插件 + 系统实战课</span>
+              <h2 id="offer-title">一次加入，把工作台和<br><span class="nw">搭建能力</span>一起带走</h2>
+            </div>
+            <div class="price-block">
+              <div class="price-origin tabular">原价 <s>¥699</s> · 现价</div>
+              <div class="price-now tabular">¥329</div>
+              <p class="price-anchor">
+                仅附赠的自制短视频工作台（<strong>Short Video Ops</strong>）对外独立标价即 <strong>¥299</strong>；现 ¥329 一次解锁全套系统实战课 + 赠本插件持续更新 + 一年答疑。
+              </p>
+            </div>
+            <a class="btn btn-light" href="#wechat">立即扫码咨询加入 ↓</a>
+          </div>
+
+          <div class="benefits-card">
+            <h3>¥329 你拿到的 6 大核心权益</h3>
+            <div class="benefits-grid">
+              <div class="benefit-item">
+                <strong>01 · 赠 Short Video Ops 工作台</strong>
+                <p>免费赠送对外标价 ¥299 的自研 Obsidian 短视频插件最新版，发现 Bug 与迭代持续修复更新。</p>
+              </div>
+              <div class="benefit-item">
+                <strong>02 · 含入门基础课全 18 节</strong>
+                <p>完整覆盖第 00–17 课（2 小时 44 分），从认知破冰、省钱 API 到办公实战、Skill 与个人智能体。</p>
+              </div>
+              <div class="benefit-item">
+                <strong>03 · 进阶第二大脑 + 1 年更新</strong>
+                <p>已上线 18–21 课（含 40 分钟 LLM Wiki 与 22 分钟 Obsidian 实战），订阅起 1 年内持续更新新技巧。</p>
+              </div>
+              <div class="benefit-item">
+                <strong>04 · 赠配套插件与工程资料</strong>
+                <p>提供课程自研知识库看板插件、<code class="mono">douyin-obsidian</code> Skill、三端工程目录及指定配套工具资料。</p>
+              </div>
+              <div class="benefit-item">
+                <strong>05 · 专属学员交流群</strong>
+                <p>同频实干派日常交流，第一时间同步前沿 AI 资讯、新工具实测与官方省钱攻略。</p>
+              </div>
+              <div class="benefit-item">
+                <strong>06 · 老师本人 1 年 1 对 1 答疑</strong>
+                <p>安装报错、API 接不通、Skill 跑偏？截图直接发一文同学本人，陪你排查到在自己电脑跑通。</p>
+              </div>
+            </div>
+            <p class="offer-disclaimer">
+              透明说明：赠送范围仅限课程自研工具（短视频工作台、教学插件 / Skill / 工程包）及指定配套资料；第三方商业大模型官方订阅与个人按量 API 调用费需按需自理（课内第 07 课会教领硅基流动 ¥16 体验券，实测跑 80 万+ Token 约 ¥0.7）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-aside">
+          <span class="eyebrow">FAQ · Common Questions</span>
+          <h2 class="section-title" id="faq-title" style="font-size:clamp(26px, 3vw, 36px);">你可能还想知道</h2>
+          <p>把价格关系、零基础门槛、环境要求与费用边界全部提前说清楚，觉得合适再加微信聊。</p>
+        </div>
         <div class="faq-list">
-          <details class="tile"><summary>零基础可以参加吗？</summary><p>可以。学习内容从编程、AI 与 GitHub 基础开始，再结合 AI 工具练习，逐步推进自己的 Vibe Coding 作品。</p></details>
-          <details class="tile"><summary>插件需要什么环境？</summary><p>插件运行在 Obsidian 中。涉及本地 CLI、Python 或平台采集的功能需要桌面端及相应环境；移动端主要用于只读查看。</p></details>
-          <details class="tile"><summary>付费版与基础版的更新有什么区别？</summary><p>付费用户永久体验插件最新版；基础版比付费版晚两个月更新。</p></details>
-          <details class="tile"><summary>插件会自动帮我发布视频吗？</summary><p>不会。发布信息由你登记；平台登录、读取作品与数据采集也由你主动发起。</p></details>
-          <details class="tile"><summary>学习与答疑权益有多久？</summary><p>包含一年答疑教学内容，帮助你学习制作同款智能体。具体安排请添加微信咨询。</p></details>
+          <details>
+            <summary>单买插件还是报课程？¥329 和 Short Video Ops 是什么关系？</summary>
+            <p>Short Video Ops 插件对外独立标价 ¥299，但目前推荐直接以 ¥329 加入《0 基础 AI 智能体系统实战课》：本插件作为王牌赠品免费包含在内，同时还能拿到 22 节已上线实录课、1 年持续更新、专属学员群以及老师本人 1 对 1 安装答疑，确保你不仅拿得到工具，更能真正跑通并学会定制同款智能体。</p>
+          </details>
+          <details>
+            <summary>完全零基础、不会写代码，能学会并跑通插件吗？</summary>
+            <p>可以。课程专为零基础设计，遇到必须了解的命令行或 HTML 都会用生活化比喻带你“看得懂就行”，不要求手写代码。第 21 课会手把手演示插件与 <code class="mono">douyin-obsidian</code> Skill 的安装和报错排查，真遇到卡点还能直接截图找老师 1 对 1 协助。</p>
+          </details>
+          <details>
+            <summary>“赠送配套软件与资料”包含 Claude / OpenAI 会员或 API 费用吗？</summary>
+            <p>不包含。赠送的是课程自研工具（短视频 AI 工作台、教学插件 / Skill / 工程包）以及课程指定的配套工具资料；第三方商业大模型官方订阅与个人按量 API 调用费需按需自理。第 07 课会带你在硅基流动领取 ¥16 体验券，第 10 课实测跑 80 万+ Token 复杂任务仅花了约 ¥0.7。</p>
+          </details>
+          <details>
+            <summary>插件需要什么运行环境？会自动帮我发布视频吗？</summary>
+            <p>插件运行在 Obsidian 中。涉及本地 CLI、Python 与平台数据读取的功能需要桌面端及相应环境，移动端主要用于只读查看。插件不会自动帮你发布视频；平台登录、作品读取、数据采集和发布事实登记均由你在桌面端主动发起。</p>
+          </details>
+          <details>
+            <summary>课程更新、答疑服务与插件维护分别多久？</summary>
+            <p>系统实战课新内容更新与老师 1 对 1 答疑服务周期为自加入起 1 年；赠品 Short Video Ops 工作台在发现 Bug 或版本迭代时会持续修复更新，并在学员群同步最新交付包。</p>
+          </details>
+          <details>
+            <summary>Mac 和 Windows 都能用吗？</summary>
+            <p>Cherry Studio、WorkBuddy、ima 与 Obsidian 均支持桌面端跨平台运行。实录视频主要在 Windows 11 环境下演示，Mac 学员遇到路径或命令行环境差异，同样可以通过专属群或老师 1 对 1 排查跑通。</p>
+          </details>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section contact" id="wechat" aria-labelledby="wechat-title">
-        <div class="tile contact-copy"><h2 id="wechat-title">学习制作同款智能体</h2><p>扫描二维码添加微信，了解一年答疑教学内容与加入方式。</p><p class="contact-instruction">添加后，请发送 <strong>“智能体”</strong></p><p class="contact-meta">现价 ¥299 · 含插件与一年答疑教学内容</p></div>
-        <div class="tile qr-tile"><div><h3>微信联系</h3><p>电脑端用微信扫一扫；手机端长按二维码识别。</p></div><a class="qr-frame" href="landing-assets/wechat-qr.png" target="_blank" rel="noopener" aria-label="打开微信二维码大图"><img src="landing-assets/wechat-qr.png" width="523" height="529" alt="咨询 Short Video Ops 一年答疑教学的微信二维码"></a></div>
-      </section>
-    </main>
-    <footer class="footer tile"><p>Short Video Ops · 短视频创作与复盘工作台</p><strong>Short Video Ops</strong></footer>
+    <!-- Contact / WeChat QR -->
+    <section class="band band-tight" id="wechat" aria-labelledby="wechat-title">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <div>
+              <span class="badge badge-dark" style="margin-bottom:16px;">咨询试看 · 购课与领取插件权益</span>
+              <h2 id="wechat-title">添加老师微信，<br>了解加入方式</h2>
+              <p class="contact-lead">扫码添加一文同学微信，获取课程试看内容、<span class="nw">工具环境说明</span>、购课链接与工作台交付方式。</p>
+            </div>
+            <div class="wx-row">
+              <div>
+                <div class="wx-label">老师微信号</div>
+                <div class="wx-id" id="wx-id-text">Yiwen_tongxue</div>
+              </div>
+              <button type="button" class="copy-btn" id="copy-wx-btn" aria-live="polite">复制微信号</button>
+            </div>
+            <div>
+              <p class="contact-command">添加后请发送暗号 <strong class="nw">「工作台」</strong> 或 <strong class="nw">「智能体」</strong></p>
+              <p class="contact-meta" style="margin-top:8px;">现价 ¥329（原价 <s>¥699</s>）· 含 22 节已上线系统课 + 一年更新答疑 + 赠 Short Video Ops 工作台</p>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <h3>微信扫一扫添加</h3>
+            <p>电脑端用微信扫一扫，手机端长按二维码识别添加。</p>
+            <a class="qr-frame" href="landing-assets/wechat-qr.png" target="_blank" rel="noopener" aria-label="在新窗口打开老师微信二维码原图">
+              <img src="landing-assets/wechat-qr.png" width="246" height="249" alt="一文同学微信二维码，扫码咨询 Short Video Ops 插件与 329 元系统实战课">
+            </a>
+            <span class="qr-hint">微信号：Yiwen_tongxue · 点击二维码可查看原图</span>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div><strong>Short Video Ops</strong> × 《0 基础 AI 智能体系统实战课》 · 主讲：一文同学</div>
+          <div>数据全留本地 Obsidian Markdown · 不承诺就业或暴富收益 · 第三方模型调用费按需自理</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <h3 id="lightbox-title">界面实拍大图</h3>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图预览">×</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="landing-assets/screenshots/01-dashboard.png" alt="">
+      </div>
+      <div class="lightbox-foot" id="lightbox-foot"></div>
+    </div>
   </div>
+
   <script>
-    const modules = {
-      dashboard: ["今日驾驶舱", "汇总当前创作状态、阻塞与待处理任务，把注意力放回今天最该推进的一件事。", "从现状出发，找到下一步。", ["看清当前进度与待处理事项", "找到阻塞创作的关键问题", "确定今天最值得推进的一步"]],
-      pipeline: ["内容管线", "把灵感、候选、制作与已发布内容放进同一条路径，看到每条内容走到哪里。", "从零散想法，走向持续创作。", ["按创作阶段查看内容", "区分候选、制作与发布状态", "让每条内容都有清楚的下一步"]],
-      strategy: ["策略与受众", "整理账号定位、受众场景、内容支柱和更新节奏，让每次选题都有明确边界。", "先知道为谁创作，再决定做什么。", ["记录已确认的账号定位", "明确受众与内容支柱", "根据证据调整创作方向"]],
-      topics: ["选题与参考", "把痛点、个人知识、热点和对标研究收拢为可追溯的选题依据。", "保留来源，也保留自己的判断。", ["汇集痛点与知识线索", "记录热点、对标与来源", "比较价值、差异与风险"]],
-      video: ["视频工作台", "围绕一条视频组织脚本、拍摄准备、发布记录与复盘，不让版本和进度散落各处。", "一条视频，一个清晰的工作区。", ["管理脚本与拍摄准备", "登记发布版本和信息", "把复盘接回下一条创作"]],
-      data: ["数据采集与校准", "主动读取已发布作品的表现，比较预测与结果，把真实反馈带回下一轮创作。", "发布后再用数据检验判断。", ["主动发起作品数据读取", "区分原始数据与推断", "对照预测与实际表现"]],
-      knowledge: ["知识引擎", "把日常笔记、知识卡片与复盘所得连接起来，积累可以反复使用的创作材料。", "让经验留在自己的知识库。", ["沉淀可回看的知识卡片", "保留观点与来源的联系", "复用笔记和复盘经验"]]
-    };
-    const detail = document.querySelector(".module-detail");
-    const motionBoard = document.querySelector(".motion-board");
-    const motionButtons = [...motionBoard.querySelectorAll("[data-motion]")];
-    const motionScenes = [...motionBoard.querySelectorAll("[data-scene]")];
-    const scriptLines = [...motionBoard.querySelectorAll(".script-lines p")];
-    const scriptText = scriptLines.map((line) => line.textContent);
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let motionIndex = 0;
-    let motionTimer;
-    let typingTimer;
-    let motionPaused = false;
-    function showMotion(index) {
-      clearInterval(typingTimer);
-      motionIndex = (index + motionScenes.length) % motionScenes.length;
-      motionButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === motionIndex)));
-      motionScenes.forEach((scene, i) => {
-        scene.hidden = i !== motionIndex;
-        scene.classList.remove("is-active");
-      });
-      const current = motionScenes[motionIndex];
-      void current.offsetWidth;
-      current.classList.add("is-active");
-      scriptLines.forEach((line, i) => { line.textContent = motionIndex === 5 && !reduceMotion.matches ? "" : scriptText[i]; });
-      if (motionIndex === 5 && !reduceMotion.matches) {
-        let position = 0;
-        const combined = scriptText.join("\n");
-        typingTimer = setInterval(() => {
-          position = Math.min(combined.length, position + 2);
-          const visible = combined.slice(0, position).split("\n");
-          scriptLines.forEach((line, i) => { line.textContent = visible[i] || ""; });
-          if (position === combined.length) clearInterval(typingTimer);
-        }, 24);
+    (function () {
+      const HERO_SHOTS = {
+        dashboard: {
+          src: "landing-assets/screenshots/01-dashboard.png",
+          w: 1454,
+          h: 934,
+          title: "今日驾驶舱",
+          alt: "Short Video Ops 最新版今日驾驶舱界面截图：展示今日优先动作、KPI 指标卡、发布日历与作品推进进度",
+          cap: "<strong>今日驾驶舱</strong>：确认今天唯一动作，KPI 指标、发布日历与作品进度一眼看清。"
+        },
+        topics: {
+          src: "landing-assets/screenshots/04-topics-pool.png",
+          w: 1429,
+          h: 886,
+          title: "选题与参考 · 候选池",
+          alt: "Short Video Ops 最新版选题与参考候选池截图：展示 AI 推荐下一条控制台、2x2 素材池矩阵与 17 张候选卡",
+          cap: "<strong>选题候选池</strong>：AI 推荐控制台 + 2×2 素材池矩阵，多源候选一目了然。"
+        },
+        video: {
+          src: "landing-assets/screenshots/06-video-review.png",
+          w: 1441,
+          h: 890,
+          title: "视频工作台 · 数据与复盘",
+          alt: "Short Video Ops 最新版视频工作台截图：展示左列表 37 条记录、7 点步进条与底部预测命中对账摘要",
+          cap: "<strong>视频工作台</strong>：左列表 37 条记录 + 7 点步进条 + 预测命中对账闭环。"
+        },
+        pipeline: {
+          src: "landing-assets/screenshots/02-pipeline-active.png",
+          w: 1434,
+          h: 724,
+          title: "内容管线 · 推进中与节奏门槛",
+          alt: "Short Video Ops 最新版内容管线截图：展示复盘大于新拍提醒、Buffer 缓冲监测与 01 至 07 阶段筛选栏",
+          cap: "<strong>内容管线</strong>：「复盘 > 新拍」防盲目日更提醒与 7 阶段筛选栏。"
+        }
+      };
+
+      const MODULES = {
+        dashboard: {
+          title: "今日驾驶舱",
+          badge: "桌面实拍截图",
+          badgeClass: "badge badge-pine",
+          desc: "把今天唯一最该推进的动作放在首屏，汇总发布缓冲 Buffer、本月节奏、管线卡点与复盘闭环，不用再在几十个文件里翻找进度。",
+          bullets: [
+            "顶部直显今日优先阻塞与快捷入口（新建灵感 / 数据采集 / 任务中心）",
+            "4 张核心 KPI + 2026 年 12 月发布日历，一眼掌握断更风险",
+            "内置作品推进进度卡片与高播再提炼榜单，复盘不再拖延"
+          ],
+          source: "数据形态：界面状态读取本地 Vault，平台数据仅在你主动发起时采集。",
+          views: [
+            {
+              label: "首屏驾驶舱总览",
+              src: "landing-assets/screenshots/01-dashboard.png",
+              w: 1454,
+              h: 934,
+              alt: "今日驾驶舱首屏真实截图",
+              cap: "实拍来源：Short Video Ops 桌面端 · 今日驾驶舱（2026-12）"
+            }
+          ]
+        },
+        pipeline: {
+          title: "内容管线",
+          badge: "桌面实拍 · 2 个视角",
+          badgeClass: "badge badge-pine",
+          desc: "按 01–07 全流程阶段和「稳妥 / 实验」双泳道管理全量作品，内置「复盘 > 新拍」节奏门槛提醒，防止一直盲拍却不回头总结。",
+          bullets: [
+            "支持全部推进中、01–07 各阶段及全部 37 条作品一键切换",
+            "实时显示发布缓冲 Buffer 与待复盘数量提醒",
+            "待拍摄、已发布与已复盘三态卡片清晰区分下一步动作"
+          ],
+          source: "实拍说明：已裁剪窗口最右缘 4px 贴边误差，保留全部核心控件。",
+          views: [
+            {
+              label: "推进中与节奏门槛",
+              src: "landing-assets/screenshots/02-pipeline-active.png",
+              w: 1434,
+              h: 724,
+              alt: "内容管线推进中与复盘优先提醒截图",
+              cap: "视角 1：内容管线 · 复盘优先节奏门槛与 Buffer 监测"
+            },
+            {
+              label: "全部 37 条作品资产",
+              src: "landing-assets/screenshots/03-pipeline-all.png",
+              w: 1424,
+              h: 921,
+              alt: "内容管线全部 37 条三态作品卡片截图",
+              cap: "视角 2：内容管线 · 全部作品 37 条三态混排视图"
+            }
+          ]
+        },
+        strategy: {
+          title: "策略与受众",
+          badge: "核心模块结构示意",
+          badgeClass: "badge badge-amber",
+          desc: "将账号定位、核心受众场景、内容支柱配比与更新节奏固化为本地 Markdown 策略文档，让后续热点筛选和选题推荐都有明确边界。",
+          bullets: [
+            "维护已确认的账号定位与表达禁区，作为热点过筛的依据",
+            "记录受众画像、典型场景与高频误区，连接痛点库证据",
+            "策略迭代保留历史版本，每条正式 Topic 均可追溯绑定版本"
+          ],
+          source: "说明：本次截图批次未单独展开该 Tab，此处以诚实结构卡片呈现其真实职责。",
+          archCards: [
+            { h: "账号定位真源文档", p: "用普通 Markdown 定义面向谁、解决什么问题、不拍哪类泛娱乐流量。" },
+            { h: "受众痛点锚点", p: "汇总来自评论区与复盘的核心卡点，区分一次性吐槽与长期高频痛点。" },
+            { h: "内容支柱与双泳道", p: "明确「稳妥基本盘」与「实验新题型」的占比，控制选题风险。" },
+            { h: "节奏与版本留痕", p: "记录发布频次预期；每次策略调整保留版本号，供复盘阶段对照。" }
+          ]
+        },
+        topics: {
+          title: "选题与参考",
+          badge: "桌面实拍 · 2 个视角",
+          badgeClass: "badge badge-pine",
+          desc: "把 AI 推荐下一条、多源候选池、今日痛点日报、正式痛点库与 23 个对标账号研究统一收拢，让每一条选题立项都有可靠依据。",
+          bullets: [
+            "左侧 AI 推荐控制台 + 右侧 2×2 素材池统计矩阵一目了然",
+            "候选池区分 Trend 热点、对话候选、热点分析与 Seed 经验来源",
+            "痛点库左列按日记录日报信号，右列沉淀 20 条已确认正式痛点"
+          ],
+          source: "实拍说明：痛点库已裁去最底行半截预览行；对标样本弹窗含本地调试路径未直接上屏。",
+          views: [
+            {
+              label: "AI 推荐与候选池 (17)",
+              src: "landing-assets/screenshots/04-topics-pool.png",
+              w: 1429,
+              h: 886,
+              alt: "选题与参考候选池界面截图",
+              cap: "视角 1：选题与参考 · AI 推荐下一条与候选池 17"
+            },
+            {
+              label: "痛点日报与正式库 (20)",
+              src: "landing-assets/screenshots/05-pain-library.png",
+              w: 1440,
+              h: 808,
+              alt: "选题与参考痛点库界面截图",
+              cap: "视角 2：选题与参考 · 今日痛点日报与正式痛点库 20"
+            }
+          ]
+        },
+        video: {
+          title: "视频工作台",
+          badge: "桌面实拍 · 2 个视角",
+          badgeClass: "badge badge-pine",
+          desc: "经典的左列表 + 右详情工作区，围绕单条视频串联「1. 创作证据 → 2. 脚本与盲评 → 3. 拍摄与发布 → 4. 数据与复盘」，并配 7 点步进条追踪全程。",
+          bullets: [
+            "左侧 37 条记录支持按制作中 / 待复盘 / 已复盘及双泳道筛选",
+            "「4. 数据与复盘」集成单视频采集、多轮复盘与预测命中对账摘要",
+            "「3. 拍摄与发布」留存多版本 7 维盲评打分记录与改稿对照"
+          ],
+          source: "实拍说明：左侧栏清晰呈现当前选中视频所处阶段（如第 4/7 步或第 7/7 步）。",
+          views: [
+            {
+              label: "4. 数据与复盘对账",
+              src: "landing-assets/screenshots/06-video-review.png",
+              w: 1441,
+              h: 890,
+              alt: "视频工作台数据与复盘对账界面截图",
+              cap: "视角 1：视频工作台 · 数据与复盘（含预测命中对账摘要）"
+            },
+            {
+              label: "3. 拍摄与历史盲评",
+              src: "landing-assets/screenshots/07-video-blind.png",
+              w: 1435,
+              h: 901,
+              alt: "视频工作台历史盲评结果界面截图",
+              cap: "视角 2：视频工作台 · 拍摄与发布及多版本历史盲评对比"
+            }
+          ]
+        },
+        calibrate: {
+          title: "数据采集与校准",
+          badge: "桌面端主动触发流程",
+          badgeClass: "badge badge-amber",
+          desc: "所有平台登录、作品读取与单视频指标采集均由创作者在桌面端显式发起，离线加载看板；校准流程通过冻结样本并在对话中确认后升级评分规则。",
+          bullets: [
+            "平台凭据存放在 Vault 外，加载和刷新看板保持完全离线",
+            "原始平台数据保存在受控 Sidecar，与创作正文彻底解耦",
+            "从看板冻结校准样本，在对话中完成试算并明确确认后写入新版本"
+          ],
+          source: "说明：本次截图批次未单独展开该 Tab，此处以真实规则流程卡片说明。",
+          archCards: [
+            { h: "1. 主动发起采集", p: "桌面端由你点击触发登录与作品指标读取，不自动后台爬取或代发视频。" },
+            { h: "2. 预测 vs 实测对账", p: "把发前盲评预期与发后 2s/5s 留存、点赞、涨粉逐条对照，标出偏差样本。" },
+            { h: "3. 冻结校准触发器", p: "选中典型样本生成校准触发文件，交由 Agent 在对话里分析原因并给出提案。" },
+            { h: "4. 确认后不可变升级", p: "你明确点头后才写入 Rubric 与预测时规则新版本，历史评分记录永不覆盖。" }
+          ]
+        },
+        knowledge: {
+          title: "知识引擎",
+          badge: "桌面实拍截图",
+          badgeClass: "badge badge-pine",
+          desc: "把日常来源、对标发现和复盘经验持续沉淀为可反复调用的创作证据与 07-Wiki 概念卡片，顶部同步提示待处理的 Rubric bump 与对标导入提案。",
+          bullets: [
+            "五大子视图：待扩写来源 / 已扩写 / 知识卡片 / 创作证据 / 健康检查",
+            "31 张双色竖条知识卡，每张直接对应本地 07-Wiki/05-concepts Markdown 文件",
+            "顶部聚合待智能体处理的提案提醒，保持知识库长期有序"
+          ],
+          source: "实拍说明：原图忠实展示本地 Markdown 文件实时预览与概念卡网格。",
+          views: [
+            {
+              label: "知识卡片 · concepts (31)",
+              src: "landing-assets/screenshots/08-knowledge-wiki.png",
+              w: 1429,
+              h: 892,
+              alt: "知识引擎 31 张知识卡片界面截图",
+              cap: "实拍来源：Short Video Ops 桌面端 · 知识引擎（31 张概念卡）"
+            }
+          ]
+        }
+      };
+
+      const BLIND_ROUNDS = {
+        1: {
+          fail: true,
+          title: "《30块 Google Pro 的7项权益…》 · 第 1 轮盲评",
+          stamp: "打回重改 · HP 钩子仅 1 分",
+          stampClass: "badge badge-danger tabular",
+          scores: [
+            { t: "ER 2", c: "rubric-score" },
+            { t: "HP 1", c: "rubric-score is-low" },
+            { t: "QL 3", c: "rubric-score" },
+            { t: "NA 2", c: "rubric-score" },
+            { t: "AB 2", c: "rubric-score" },
+            { t: "SR 3", c: "rubric-score" },
+            { t: "SAT 1", c: "rubric-score" }
+          ],
+          note: "前 5 秒铺垫过于平淡，观众看不出“为什么先看这条”，HP 钩子分仅 1 分，被独立盲评会话直接打回重改。建议将核心利益冲突与“回本顺序”前置到开场。",
+          doneCount: 2,
+          failIndex: 2
+        },
+        2: {
+          fail: false,
+          title: "《30块 Google Pro 的7项权益…》 · 第 2 轮盲评",
+          stamp: "过关放行 · 综合 5.7/10",
+          stampClass: "badge badge-pine tabular",
+          scores: [
+            { t: "ER 3", c: "rubric-score" },
+            { t: "HP 4", c: "rubric-score is-hi" },
+            { t: "QL 3", c: "rubric-score" },
+            { t: "NA 3", c: "rubric-score" },
+            { t: "AB 3", c: "rubric-score" },
+            { t: "SR 3", c: "rubric-score" },
+            { t: "SAT 1", c: "rubric-score" }
+          ],
+          note: "重写前 5 秒“按回本顺序重排，先开哪几样、哪几样先别碰”的反差利益钩子后，HP 钩子分由 1 分跃升至 4 分，符合拍摄门槛，准予进入第 4/7 步拍摄与剪辑。",
+          doneCount: 4,
+          failIndex: -1
+        }
+      };
+
+      const STEP_LABELS = ["01 灵感", "02 立项", "03 脚本", "04 拍摄", "05 待发", "06 复盘", "07 归档"];
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxFoot = document.getElementById("lightbox-foot");
+      const lightboxClose = document.getElementById("lightbox-close");
+      let lastFocus = null;
+
+      function openLightbox(src, title, desc, alt) {
+        lastFocus = document.activeElement;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || title;
+        lightboxTitle.textContent = title;
+        lightboxFoot.textContent = desc || "";
+        lightbox.hidden = false;
+        lightboxClose.focus();
       }
-    }
-    motionButtons.forEach((button, i) => button.addEventListener("click", () => showMotion(i)));
-    motionScenes.forEach((scene, i) => scene.querySelector(".motion-next").addEventListener("click", () => showMotion(i + 1)));
-    motionBoard.addEventListener("pointerenter", () => { motionPaused = true; });
-    motionBoard.addEventListener("pointerleave", () => { motionPaused = false; });
-    motionBoard.addEventListener("focusin", () => { motionPaused = true; });
-    motionBoard.addEventListener("focusout", (event) => { if (!motionBoard.contains(event.relatedTarget)) motionPaused = false; });
-    if (!reduceMotion.matches && "IntersectionObserver" in window) {
-      const motionObserver = new IntersectionObserver(([entry]) => {
-        clearInterval(motionTimer);
-        if (entry.isIntersecting) motionTimer = setInterval(() => { if (!motionPaused) showMotion(motionIndex + 1); }, 3900);
-      }, { threshold: .2 });
-      motionObserver.observe(motionBoard);
-    }
-    document.querySelectorAll("[data-module]").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.querySelector('[data-module][aria-pressed="true"]').setAttribute("aria-pressed", "false");
-        button.setAttribute("aria-pressed", "true");
-        const [name, description, path, points] = modules[button.dataset.module];
-        document.querySelector("#module-name").textContent = name;
-        document.querySelector("#module-description").textContent = description;
-        document.querySelector("#module-path").textContent = path;
-        document.querySelectorAll("#module-points li").forEach((item, index) => { item.textContent = points[index]; });
-        detail.classList.remove("change");
-        void detail.offsetWidth;
-        detail.classList.add("change");
+      function closeLightbox() {
+        lightbox.hidden = true;
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
       });
-    });
-    if ("IntersectionObserver" in window) {
-      const sections = document.querySelectorAll(".section-heading h2, .section-heading p, .module-board > *, .path article, .offer > *, .faq-title, .faq details, .contact > *");
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
+
+      // Hero switcher
+      let currentHeroKey = "dashboard";
+      const heroImg = document.getElementById("hero-shot-img");
+      const heroCap = document.getElementById("hero-shot-cap");
+      const heroTrigger = document.getElementById("hero-shot-trigger");
+      const heroZoomBtn = document.getElementById("hero-zoom-btn");
+      document.querySelectorAll("[data-hero-shot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentHeroKey = btn.dataset.heroShot;
+          const item = HERO_SHOTS[currentHeroKey];
+          document.querySelectorAll("[data-hero-shot]").forEach((b) => {
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+          heroImg.src = item.src;
+          heroImg.width = item.w;
+          heroImg.height = item.h;
+          heroImg.alt = item.alt;
+          heroCap.innerHTML = item.cap;
+          heroTrigger.setAttribute("aria-label", "点击放大查看" + item.title + "实拍截图");
+        });
+      });
+      function zoomHero() {
+        const item = HERO_SHOTS[currentHeroKey];
+        openLightbox(item.src, item.title, heroCap.textContent, item.alt);
+      }
+      heroTrigger.addEventListener("click", zoomHero);
+      heroZoomBtn.addEventListener("click", zoomHero);
+
+      // 5-step workflow
+      const wfTabs = [...document.querySelectorAll("[data-wf]")];
+      const wfPanels = [...document.querySelectorAll("[data-wf-panel]")];
+      function setWorkflowStep(stepStr) {
+        wfTabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.wf === stepStr)));
+        wfPanels.forEach((panel) => {
+          const active = panel.dataset.wfPanel === stepStr;
+          panel.hidden = !active;
+          panel.classList.remove("is-entering");
+          if (active) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
           }
         });
-      }, { threshold: .05, rootMargin: "0px 0px -4% 0px" });
-      sections.forEach((element) => {
-        element.classList.add("will-reveal");
-        observer.observe(element);
+      }
+      wfTabs.forEach((tab) => tab.addEventListener("click", () => setWorkflowStep(tab.dataset.wf)));
+      document.querySelectorAll("[data-wf-next]").forEach((btn) => {
+        btn.addEventListener("click", () => setWorkflowStep(btn.dataset.wfNext));
       });
-    }
+
+      // Step 1 focus filter interactive
+      const hotResultBar = document.getElementById("hot-result-bar");
+      const hotItems = [...document.querySelectorAll("#hot-grid .hot-item")];
+      document.querySelectorAll("[data-hot-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.hotMode;
+          document.querySelectorAll("[data-hot-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          if (mode === "account") {
+            hotResultBar.innerHTML = '<span><strong>已滤除 46 条</strong>无关泛娱乐热搜</span><span class="badge badge-pine">保留 2 条高匹配选题</span>';
+            hotItems.forEach((el) => el.classList.toggle("is-filtered", el.dataset.match === "low"));
+          } else if (mode === "recent") {
+            hotResultBar.innerHTML = '<span><strong>聚焦近期关注话题</strong>，优先匹配近 7 天方向</span><span class="badge badge-info">保留 2 条方向相关</span>';
+            hotItems.forEach((el) => el.classList.toggle("is-filtered", el.dataset.match === "low"));
+          } else {
+            hotResultBar.innerHTML = '<span><strong>全量未筛选（仅演示对照）</strong>：泛娱乐热搜会淹没定位信号</span><span class="badge badge-amber">显示全部 4 条示例</span>';
+            hotItems.forEach((el) => el.classList.remove("is-filtered"));
+          }
+        });
+      });
+
+      // Step 3 blind round toggle
+      const blindCard = document.getElementById("blind-card");
+      const blindTitle = document.getElementById("blind-title");
+      const blindStamp = document.getElementById("blind-stamp");
+      const blindScores = document.getElementById("blind-scores");
+      const blindNote = document.getElementById("blind-note");
+      const blindStepper = document.getElementById("blind-stepper");
+      function renderBlindRound(roundNum) {
+        const data = BLIND_ROUNDS[roundNum];
+        document.querySelectorAll("[data-round]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.round === String(roundNum)));
+        });
+        blindCard.classList.toggle("is-fail", data.fail);
+        blindTitle.textContent = data.title;
+        blindStamp.className = data.stampClass;
+        blindStamp.textContent = data.stamp;
+        blindScores.innerHTML = data.scores.map((s) => '<span class="' + s.c + '">' + s.t + "</span>").join("");
+        blindNote.textContent = data.note;
+        blindStepper.innerHTML = STEP_LABELS.map((lbl, idx) => {
+          const cls = idx === data.failIndex ? "step-node fail" : idx < data.doneCount ? "step-node done" : "step-node";
+          return '<span class="' + cls + '"><span class="step-dot"></span>' + lbl + "</span>";
+        }).join("");
+      }
+      document.querySelectorAll("[data-round]").forEach((btn) => {
+        btn.addEventListener("click", () => renderBlindRound(btn.dataset.round));
+      });
+
+      // Step 5 wiki confirm toggle
+      const approveBtn = document.getElementById("approve-wiki-btn");
+      const wikiCards = [...document.querySelectorAll("#wiki-preview-grid .wiki-card")];
+      approveBtn.addEventListener("click", () => {
+        const done = approveBtn.getAttribute("aria-pressed") === "true";
+        const next = !done;
+        approveBtn.setAttribute("aria-pressed", String(next));
+        approveBtn.textContent = next ? "✓ 已写入本地 07-Wiki" : "人工确认入库";
+        wikiCards.forEach((card) => card.classList.toggle("is-linked", next));
+      });
+
+      // 7 Modules showcase
+      const modTabs = [...document.querySelectorAll("[data-mod]")];
+      const subviewBar = document.getElementById("subview-bar");
+      const subviewPills = document.getElementById("subview-pills");
+      const modShotBtn = document.getElementById("mod-shot-btn");
+      const modShotImg = document.getElementById("mod-shot-img");
+      const modShotCaption = document.getElementById("mod-shot-caption");
+      const modArchView = document.getElementById("mod-arch-view");
+      const modBadge = document.getElementById("mod-badge");
+      const modTitle = document.getElementById("mod-title");
+      const modDesc = document.getElementById("mod-desc");
+      const modBullets = document.getElementById("mod-bullets");
+      const modSource = document.getElementById("mod-source");
+      let activeModView = MODULES.dashboard.views[0];
+
+      function renderModView(mod, viewIdx) {
+        activeModView = mod.views[viewIdx];
+        modShotImg.src = activeModView.src;
+        modShotImg.width = activeModView.w;
+        modShotImg.height = activeModView.h;
+        modShotImg.alt = activeModView.alt;
+        modShotBtn.setAttribute("aria-label", "放大查看" + activeModView.cap);
+        modShotCaption.innerHTML = '<span>' + activeModView.cap + '</span><span style="color:var(--pine); font-weight:600;">点击图片放大 ⤢</span>';
+        [...subviewPills.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", String(i === viewIdx)));
+      }
+
+      function selectModule(key) {
+        const mod = MODULES[key];
+        modTabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mod === key)));
+        modBadge.className = mod.badgeClass;
+        modBadge.textContent = mod.badge;
+        modTitle.textContent = mod.title;
+        modDesc.textContent = mod.desc;
+        modBullets.innerHTML = mod.bullets.map((b) => "<li>" + b + "</li>").join("");
+        modSource.textContent = mod.source;
+
+        if (mod.views) {
+          modArchView.hidden = true;
+          modShotBtn.hidden = false;
+          modShotCaption.hidden = false;
+          if (mod.views.length > 1) {
+            subviewBar.hidden = false;
+            subviewPills.innerHTML = mod.views.map((v, idx) =>
+              '<button type="button" class="subview-btn" aria-pressed="' + String(idx === 0) + '" data-sv="' + idx + '">' + v.label + "</button>"
+            ).join("");
+            subviewPills.querySelectorAll("[data-sv]").forEach((btn) => {
+              btn.addEventListener("click", () => renderModView(mod, Number(btn.dataset.sv)));
+            });
+          } else {
+            subviewBar.hidden = true;
+            subviewPills.innerHTML = "";
+          }
+          renderModView(mod, 0);
+        } else {
+          subviewBar.hidden = true;
+          modShotBtn.hidden = true;
+          modShotCaption.hidden = true;
+          modArchView.hidden = false;
+          modArchView.innerHTML =
+            '<div class="arch-head"><strong>' + mod.title + ' · 工作流结构说明</strong><span class="' + mod.badgeClass + '">' + mod.badge + '</span></div>' +
+            '<div class="arch-grid">' +
+            mod.archCards.map((c) => '<div class="arch-card"><h4>' + c.h + "</h4><p>" + c.p + "</p></div>").join("") +
+            "</div>";
+        }
+      }
+      modTabs.forEach((tab) => tab.addEventListener("click", () => selectModule(tab.dataset.mod)));
+      modShotBtn.addEventListener("click", () => {
+        if (activeModView) openLightbox(activeModView.src, modTitle.textContent, activeModView.cap, activeModView.alt);
+      });
+
+      // Course tabs
+      const courseTabs = [...document.querySelectorAll("[data-course]")];
+      const coursePanels = [...document.querySelectorAll("[data-course-panel]")];
+      courseTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.course;
+          courseTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          coursePanels.forEach((p) => {
+            const active = p.dataset.coursePanel === key;
+            p.hidden = !active;
+            p.classList.remove("is-entering");
+            if (active) {
+              void p.offsetWidth;
+              p.classList.add("is-entering");
+            }
+          });
+        });
+      });
+
+      // Copy WeChat ID with fallback
+      const copyBtn = document.getElementById("copy-wx-btn");
+      const wxId = document.getElementById("wx-id-text").textContent.trim();
+      let copyTimer;
+      function markCopied() {
+        copyBtn.textContent = "已复制 ✓";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { copyBtn.textContent = "复制微信号"; }, 2200);
+      }
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(wxId).then(markCopied).catch(() => fallbackCopy());
+        } else {
+          fallbackCopy();
+        }
+      });
+      function fallbackCopy() {
+        const area = document.createElement("textarea");
+        area.value = wxId;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); markCopied(); } catch (_) {}
+        document.body.removeChild(area);
+      }
+    })();
   </script>
 </body>
 </html>
